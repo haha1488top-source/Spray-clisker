@@ -34,7 +34,7 @@
         #maintenance-banner p { color: #ffcc00; font-size: 16px; text-shadow: 1px 1px 0 black; }
 
         /* --- ГОЛОВНЕ МЕНЮ --- */
-        #game-screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; background: url('Img/image569.png') center/cover no-repeat fixed; position: relative; overflow: hidden; }
+        #game-screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; background: url('Img/brawlidayslobby.png') center/cover no-repeat fixed; position: relative; overflow: hidden; }
         #snow-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
         .top-left-bar { position: absolute; top: 12px; left: 10px; display: flex; align-items: center; gap: 8px; z-index: 100; max-width: calc(100% - 75px); }
         .profile-icon-btn { width: 52px; height: 52px; background: linear-gradient(180deg, #0284c7 0%, #1e3a8a 100%); border: 3px solid var(--bs-gold); border-radius: 12px; overflow: hidden; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 0 rgba(0,0,0,0.7); }
@@ -686,6 +686,24 @@
     <div id="sprays-screen"><button class="back-btn" onclick="showScreen('game-screen')">Назад</button><div class="sprays-grid" id="sprays-grid"></div></div>
 
     <script>
+        // --- АВТОМАТИЧНЕ ОНОВЛЕННЯ СЕЗОНУ 6 (СКИДАННЯ SPRAY PASS ТА ЛІГИ) ---
+        if (localStorage.getItem('season6_brawlidays_reset') !== 'true') {
+            localStorage.setItem('tokens', '0');
+            localStorage.setItem('passPlusOwned', 'false');
+            localStorage.setItem('leaguePoints', '0');
+            localStorage.removeItem('claimedLeagueRewards');
+            localStorage.removeItem('claimedLeagueRewardsV2');
+            for (let i = 1; i <= 50; i++) {
+                localStorage.removeItem('passFreeClaimed_' + i);
+                localStorage.removeItem('passPaidClaimed_' + i);
+            }
+            for (let q = 1; q <= 7; q++) {
+                localStorage.removeItem('quest_' + q);
+                localStorage.removeItem('quest_' + q + '_done');
+            }
+            localStorage.setItem('season6_brawlidays_reset', 'true');
+        }
+
         const spraysData = [
             { id: 0, img: 'Img/spray.png', rarity: 'Базовий', color: '#ccc', locked: false },
             { id: 1, img: 'Img/spraycoin.png', rarity: 'Рідкісний', color: '#5ab3ff', locked: true },
