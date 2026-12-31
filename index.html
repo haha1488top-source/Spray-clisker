@@ -16,7 +16,7 @@
         body, html { width: 100%; height: 100%; overflow: hidden; font-family: 'Lilita One', cursive; background: #000; color: white; }
 
         /* --- ЗАВАНТАЖЕННЯ --- */
-        #loading-screen { position: fixed; inset: 0; background: url('Img/loading screen.png') center/cover no-repeat fixed; z-index: 9999; overflow: hidden; }
+        #loading-screen { position: fixed; inset: 0; background: url('Img/brawlidays_loading screen.png') center/cover no-repeat fixed; z-index: 9999; overflow: hidden; }
         .loading-top-group { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 100%; }
         .loading-bottom-group { position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 100%; }
         .hourglass-spinner { font-size: 55px; margin-bottom: 5px; animation: spinHourglass 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; filter: drop-shadow(0 0 20px var(--bs-gold)); }
@@ -740,8 +740,12 @@
             { id: 32, img: 'Img/spray_crying_star.png', rarity: 'Епічний', color: '#d850ff', locked: true },
             { id: 33, img: 'Img/spray_brawlidays26_7.png', rarity: 'Міфічний', color: '#38bdf8', locked: true, passExclusive: true },
             { id: 34, img: 'Img/spray_brawlidays26_6.png', rarity: 'Pro Pass', color: '#8b5cf6', locked: true, passExclusive: true },
-            { id: 35, img: 'Img/spray_brawlidays26_3.png', rarity: 'Бравлідейс', color: '#4ade80', locked: true, passExclusive: true }
+            { id: 35, img: 'Img/spray_brawlidays26_3.png', rarity: 'Бравлідейс', color: '#4ade80', locked: true, passExclusive: true },
+            { id: 36, img: 'Img/spray_brawlidays26_4.png', rarity: 'Епічний', color: '#d850ff', locked: true, releaseDate: '2027-01-03T11:00:00+02:00' },
+            { id: 37, img: 'Img/spray_brawlidays26_8.png', rarity: 'Міфічний', color: '#ff4b4b', locked: true, releaseDate: '2027-01-07T11:00:00+02:00' },
+            { id: 38, img: 'Img/spray_bp_greetingcard.png', rarity: 'Легендарний', color: '#fff142', locked: true, releaseDate: '2027-01-11T11:00:00+02:00' }
         ];
+        function isSprayReleased(s) { return !s.releaseDate || Date.now() >= new Date(s.releaseDate).getTime(); }
 
         const profileIconsData = [
             { id: 'claw', img: 'Img/player_icon_clawmachine.png', name: 'Базова', unlockHint: 'За замовчуванням', locked: false },
@@ -1039,7 +1043,7 @@
                 setTimeout(() => {
                     const r = dropRarities[currentGiftRarityIdx];
                     const brawlIcon = profileIconsData.find(x => x.id === 'brawlidays2');
-                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive);
+                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive && isSprayReleased(s));
                     let resImg, resAmt, resRarity = r.name, resColor = r.color;
 
                     if (brawlIcon && brawlIcon.locked && currentGiftRarityIdx >= 2 && Math.random() < 0.28) {
@@ -1113,7 +1117,7 @@
                 setTimeout(() => {
                     const r = dropRarities[currentStarrRarityIdx];
                     const annivIcon = profileIconsData.find(x => x.id === 'anniversary5');
-                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive);
+                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive && isSprayReleased(s));
                     let resImg, resAmt, resRarity = r.name, resColor = r.color;
 
                     if (annivIcon && annivIcon.locked && currentStarrRarityIdx >= 2 && Math.random() < 0.2) {
@@ -1490,7 +1494,7 @@
         function renderQuests() { const list = document.getElementById('quests-list'); list.innerHTML = ''; quests.forEach(q => { list.innerHTML += `<div class="quest-card" style="${q.done ? 'opacity:0.6;' : ''}"><div><h4>${q.title}</h4><small>${q.current} / ${q.goal}</small></div><div style="color:var(--bs-gold); font-size:18px;">${q.done ? '✅' : '+'+q.reward}</div></div>`; }); }
         function renderSprays() {
             const grid = document.getElementById('sprays-grid'); grid.innerHTML = ''; let sel = state.get('selectedSpray');
-            spraysData.forEach(s => {
+            spraysData.filter(isSprayReleased).forEach(s => {
                 const card = document.createElement('div'); card.className = `spray-card ${s.img === sel ? 'selected-card' : ''} ${s.locked ? 'locked-spray' : ''}`;
                 card.style.borderColor = s.color; card.innerHTML = `<img src="${s.img}" style="width:70%;"><div class="rarity-tag" style="background:${s.color}">${s.rarity}</div>`;
                 card.onclick = () => { if(!s.locked) { state.set('selectedSpray', s.img); renderSprays(); } };
