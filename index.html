@@ -3,173 +3,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Spray Simulator - Sands of Time Edition</title>
+    <title>Spray Simulator - Brawlidays Edition (Season 6)</title>
     <link href="https://fonts.googleapis.com/css2?family=Lilita One&display=swap" rel="stylesheet">
-    
     <script src="minutes.js?v=5"></script>
-    
     <style>
         :root {
             --bs-gold: #ffcc00; --bs-green: #4ade80; --bs-orange: #f57300;
             --bs-red: #ff4d4d; --bs-black: #000000; --bs-white: #ffffff;
-            --shop-blue: #00a2ff; --shop-dark-blue: #004a99;
-            --league-purple: #8b5cf6;
+            --shop-blue: #00a2ff; --shop-dark-blue: #004a99; --league-purple: #8b5cf6;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; outline: none; }
         body, html { width: 100%; height: 100%; overflow: hidden; font-family: 'Lilita One', cursive; background: #000; color: white; }
 
-        /* --- ЕКРАН ЗАВАНТАЖЕННЯ --- */
+        /* --- ЗАВАНТАЖЕННЯ --- */
         #loading-screen { position: fixed; inset: 0; background: url('Img/loading screen.png') center/cover no-repeat fixed; z-index: 9999; overflow: hidden; }
         .loading-top-group { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 100%; }
         .loading-bottom-group { position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 100%; }
         .hourglass-spinner { font-size: 55px; margin-bottom: 5px; animation: spinHourglass 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; filter: drop-shadow(0 0 20px var(--bs-gold)); }
         @keyframes spinHourglass { 0% { transform: rotate(0deg); } 50%, 100% { transform: rotate(180deg); } }
-
-        .loading-logo { font-size: 45px; color: var(--bs-gold); text-align: center; text-transform: uppercase; text-shadow: 4px 4px 0 #4a2500, 0 0 40px rgba(255, 204, 0, 0.6); margin-bottom: 35px; line-height: 1.1; position: relative; }
-        .loading-logo span { font-size: 26px; background: linear-gradient(180deg, #ffffff 0%, #ffcc00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(2px 2px 0 #2b1100); }
-        .loading-bar-container { width: 80%; max-width: 350px; height: 35px; background: rgba(0,0,0,0.7); border: 4px solid #5c3a21; border-radius: 25px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.8), inset 0 5px 10px rgba(0,0,0,0.5); }
-        .loading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #ffcc00, #fff7cc, #ffcc00); background-size: 200% 100%; transition: width 0.15s ease-out; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.4), inset 0 4px 0 rgba(255,255,255,0.3); animation: shimmerSand 1.5s linear infinite; }
+        .loading-bar-container { width: 80%; max-width: 350px; height: 35px; background: rgba(0,0,0,0.7); border: 4px solid #5c3a21; border-radius: 25px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+        .loading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #ffcc00, #fff7cc, #ffcc00); background-size: 200% 100%; transition: width 0.15s ease-out; animation: shimmerSand 1.5s linear infinite; }
         @keyframes shimmerSand { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-        .loading-text { margin-top: 15px; font-size: 20px; text-transform: uppercase; color: #ffedad; text-shadow: 2px 2px 0 #2b1100, 0 0 15px rgba(255,204,0,0.5); animation: pulseText 1.5s infinite; }
-        @keyframes pulseText { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.98); } }
+        .loading-text { margin-top: 15px; font-size: 20px; text-transform: uppercase; color: #ffedad; text-shadow: 2px 2px 0 #2b1100; animation: pulseText 1.5s infinite; }
+        @keyframes pulseText { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
         .fade-out { animation: fadeOut 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-        @keyframes fadeOut { to { opacity: 0; visibility: hidden; transform: scale(1.15) translateY(-20px); filter: blur(10px); } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; transform: scale(1.15); filter: blur(10px); } }
 
-        /* БАНЕР ТЕХНІЧНОЇ ПЕРЕРВИ */
-        #maintenance-banner { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #ff4d4d 0%, #990000 100%); border: 5px solid var(--bs-gold); border-radius: 20px; padding: 25px 15px; text-align: center; z-index: 10000; box-shadow: 0 15px 40px rgba(0,0,0,0.9), 0 0 30px rgba(255, 77, 77, 0.5); width: 90%; max-width: 400px; }
-        #maintenance-banner h2 { color: white; text-shadow: 3px 3px 0 black; margin-bottom: 15px; font-size: 30px; letter-spacing: 1px; }
-        #maintenance-banner p { color: #ffcc00; font-size: 16px; text-shadow: 1px 1px 0 black; line-height: 1.4; }
+        #maintenance-banner { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #ff4d4d 0%, #990000 100%); border: 5px solid var(--bs-gold); border-radius: 20px; padding: 25px 15px; text-align: center; z-index: 10000; width: 90%; max-width: 400px; }
+        #maintenance-banner h2 { color: white; text-shadow: 3px 3px 0 black; margin-bottom: 12px; font-size: 28px; }
+        #maintenance-banner p { color: #ffcc00; font-size: 16px; text-shadow: 1px 1px 0 black; }
 
-        #game-screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; background: url('Img/image569.png') center/cover no-repeat fixed; position: relative; }
-        .currency-panel { position: absolute; top: 15px; left: 10px; display: flex; gap: 6px; z-index: 100; max-width: calc(100% - 70px); flex-wrap: wrap; }
-        .currency-item { background: rgba(0,0,0,0.8); border: 2px solid #333; border-radius: 10px; display: flex; align-items: center; padding: 4px 8px; min-width: 70px; }
-        .currency-icon { width: 20px; height: 20px; margin-right: 5px; object-fit: contain; }
-        .currency-item span { font-size: 14px; }
-        .settings-btn { position: absolute; top: 15px; right: 15px; width: 45px; height: 45px; cursor: pointer; z-index: 100; transition: transform 0.2s; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
+        /* --- ГОЛОВНЕ МЕНЮ --- */
+        #game-screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; background: url('Img/image569.png') center/cover no-repeat fixed; position: relative; overflow: hidden; }
+        #snow-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
+        .top-left-bar { position: absolute; top: 12px; left: 10px; display: flex; align-items: center; gap: 8px; z-index: 100; max-width: calc(100% - 75px); }
+        .profile-icon-btn { width: 52px; height: 52px; background: linear-gradient(180deg, #0284c7 0%, #1e3a8a 100%); border: 3px solid var(--bs-gold); border-radius: 12px; overflow: hidden; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 0 rgba(0,0,0,0.7); }
+        .profile-icon-btn:active { transform: scale(0.92); }
+        .profile-icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .currency-panel { display: flex; gap: 5px; flex-wrap: wrap; }
+        .currency-item { background: rgba(0,0,0,0.8); border: 2px solid #333; border-radius: 10px; display: flex; align-items: center; padding: 4px 7px; min-width: 60px; }
+        .currency-icon { width: 18px; height: 18px; margin-right: 4px; object-fit: contain; }
+        .currency-item span { font-size: 13px; }
+        .settings-btn { position: absolute; top: 15px; right: 15px; width: 45px; height: 45px; cursor: pointer; z-index: 100; transition: transform 0.2s; }
         .settings-btn:active { transform: rotate(90deg) scale(0.9); }
-
-        #settings-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 6000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .settings-card { background: #2d2d44; border: 4px solid black; border-radius: 20px; width: 85%; max-width: 350px; padding: 25px; text-align: center; position: relative; }
-        .settings-card h2 { margin-bottom: 20px; color: var(--bs-gold); text-transform: uppercase; }
-        .setting-row { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; background: rgba(0,0,0,0.4); padding: 12px 18px; border-radius: 14px; border: 3px solid black; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
-        .setting-label { font-size: 18px; text-transform: uppercase; text-shadow: 2px 2px 0 black; color: #fff; }
-        .switch { position: relative; display: inline-block; width: 66px; height: 34px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--bs-red); transition: .2s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 34px; border: 3px solid black; box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
-        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .2s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; border: 3px solid black; box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
-        input:checked + .slider { background-color: var(--bs-green); }
-        input:checked + .slider:before { transform: translateX(30px); }
-        .author-info { margin: 20px 0; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 2px dashed #555; }
-        .reset-btn { background: var(--bs-red); color: white; border: 3px solid black; padding: 12px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 16px; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
-        .reset-btn:active { transform: translateY(2px); }
 
         .main-container { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; z-index: 10; }
         .spray-btn { width: 26vw; max-width: 170px; cursor: pointer; transition: transform 0.05s ease-out; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.5)); }
         .spray-btn:active { transform: scale(0.85); }
-        .left-menu-container { position: absolute; left: 15px; top: 40%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; z-index: 50; }
-        .menu-btn { width: 125px; font-size: 16px; color: white; border: 3px solid black; border-radius: 14px; padding: 10px; cursor: pointer; text-shadow: 2px 2px 0 black; box-shadow: 0 5px 0 rgba(0,0,0,0.6); text-transform: uppercase; transition: 0.1s; }
+
+        .left-menu-container { position: absolute; left: 12px; top: 47%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 50; }
+        .menu-btn { width: 134px; font-size: 14px; color: white; border: 3px solid black; border-radius: 14px; padding: 9px 10px; cursor: pointer; text-shadow: 2px 2px 0 black; box-shadow: 0 5px 0 rgba(0,0,0,0.6); text-transform: uppercase; transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .menu-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.6); }
         .shop-btn { background: var(--bs-green); }
         .sprays-menu-btn { background: var(--bs-orange); }
         .league-btn { background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%); border-color: #1e1b4b; }
+        .calendar-btn { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); border-color: #ffcc00; box-shadow: 0 5px 0 #7f1d1d; }
+        .megatree-btn { background: linear-gradient(180deg, #16a34a 0%, #14532d 100%); border-color: #ffcc00; box-shadow: 0 5px 0 #052e16; }
+        .megatree-btn img { width: 22px; height: 22px; object-fit: contain; }
 
         .bottom-container { position: absolute; bottom: 20px; left: 15px; right: 15px; display: flex; align-items: flex-end; justify-content: space-between; z-index: 60; }
         .starr-drop-btn { width: 85px; cursor: pointer; transition: 0.1s; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
         .starr-drop-btn:active { transform: scale(0.9); }
-        .pass-btn { background: linear-gradient(180deg, #c084fc 0%, #a855f7 100%); border: 3px solid #4c1d95; border-radius: 14px; min-width: 175px; height: 58px; display: flex; align-items: center; justify-content: center; position: relative; padding-left: 45px; color: white; font-size: 15px; text-transform: uppercase; text-shadow: 2px 2px 0 black; box-shadow: 0 5px 0 rgba(0,0,0,0.6); cursor: pointer; }
+        .pass-btn { background: linear-gradient(180deg, #0ea5e9 0%, #1d4ed8 100%); border: 3px solid #ffcc00; border-radius: 14px; min-width: 180px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding-left: 50px; padding-right: 10px; color: white; font-size: 15px; text-transform: uppercase; text-shadow: 2px 2px 0 black; box-shadow: 0 5px 0 rgba(0,0,0,0.6); cursor: pointer; line-height: 1.1; }
+        .pass-btn small { font-size: 11px; color: var(--bs-gold); }
 
         .modal-fullscreen { position: fixed; inset: 0; background: #1e1e2f; z-index: 2500; display: none; flex-direction: column; }
-        #league-screen { background: radial-gradient(circle, #312e81 0%, #0f172a 100%); }
-        .league-stats-panel { background: rgba(0,0,0,0.4); padding: 15px; text-align: center; border-bottom: 3px solid black; }
-        .league-progress-bg { width: 90%; max-width: 400px; height: 25px; background: #222; border: 3px solid #000; border-radius: 12px; margin: 10px auto; overflow: hidden; position: relative; }
-        .league-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #c084fc); transition: width 0.3s; }
-        .league-progress-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; text-shadow: 1px 1px 0 black; }
-        
-        .league-track-container { flex: 1; width: 100%; overflow-x: auto; display: flex; align-items: center; padding: 20px 0; scrollbar-width: none; }
-        .league-track-container::-webkit-scrollbar { display: none; }
-        .league-track { display: flex; align-items: center; gap: 60px; padding: 0 60px; width: max-content; }
-        .league-node { position: relative; width: 130px; min-height: 160px; padding: 10px 0; background: rgba(0,0,0,0.5); border: 4px solid #444; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 8px 15px rgba(0,0,0,0.4); transition: 0.3s; }
-        .league-node.active-rank { border-color: var(--bs-gold); box-shadow: 0 0 20px rgba(255, 204, 0, 0.6); background: rgba(255,204,0,0.1); transform: scale(1.05); }
-        .league-node:not(:last-child)::after { content: ''; position: absolute; right: -64px; top: 50%; width: 60px; height: 12px; background: #444; transform: translateY(-50%); z-index: -1; border-radius: 10px; }
-        .league-node img { width: 80px; height: 80px; object-fit: contain; margin-bottom: 5px; }
-        .league-node h3 { font-size: 16px; color: var(--bs-gold); text-transform: uppercase; }
-        .league-play-btn-container { padding: 20px; display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-top: 3px solid black; }
-        .play-btn-animated { background: #ffcc00; color: black; border: 4px solid black; border-radius: 15px; padding: 15px 80px; font-family: 'Lilita One'; font-size: 28px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 0 #b38f00, 0 15px 20px rgba(0,0,0,0.4); transition: all 0.1s ease; }
-        .play-btn-animated:active { transform: translateY(6px); box-shadow: 0 2px 0 #b38f00, 0 5px 10px rgba(0,0,0,0.4); }
+        .back-btn { background: linear-gradient(180deg, #ff5e5e 0%, #dc2626 100%); color: white; border: 3px solid black; padding: 6px 14px; border-radius: 12px; cursor: pointer; text-transform: uppercase; font-family: 'Lilita One'; font-size: 20px; line-height: 1; text-shadow: 2px 2px 0 #000; box-shadow: 0 4px 0 #7f1d1d, inset 0 2px 0 rgba(255,255,255,0.35); position: relative; z-index: 5; }
+        .back-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7f1d1d; }
+        .drop-counter-badge { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); border: 3px solid var(--bs-gold); padding: 8px 15px; border-radius: 12px; font-size: 20px; text-shadow: 1px 1px 0 black; color: white; display: none; z-index: 10; }
 
-        #minigame-screen { background: #0f172a; flex-direction: column; align-items: center; justify-content: center; }
-        .target-box { background: rgba(0,0,0,0.5); border: 3px solid var(--bs-gold); border-radius: 15px; padding: 10px 20px; margin: 15px 0; text-align: center; }
-        .minigame-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 380px; width: 95%; margin-top: 10px; }
-        .game-card { aspect-ratio: 3/4; background: #222; border: 3px solid #000; border-radius: 10px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.1s; background-image: url('Img/brawlbox.png'); background-size: cover; background-position: center; }
-        .game-card:active { transform: scale(0.95); }
-        .game-card img { width: 70%; height: 70%; object-fit: contain; display: none; pointer-events: none; }
-        .game-card.revealed { background: #fff; border-color: var(--bs-green); background-image: none; pointer-events: none; }
-        .game-card.wrong { background: #ffcccc; border-color: var(--bs-red); background-image: none; }
-        .game-card.revealed img, .game-card.wrong img { display: block; }
+        /* --- НАЛАШТУВАННЯ --- */
+        #settings-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 6000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .settings-card { background: #2d2d44; border: 4px solid black; border-radius: 20px; width: 85%; max-width: 350px; padding: 25px; text-align: center; position: relative; }
+        .settings-card h2 { margin-bottom: 20px; color: var(--bs-gold); text-transform: uppercase; }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; background: rgba(0,0,0,0.4); padding: 12px 18px; border-radius: 14px; border: 3px solid black; }
+        .setting-label { font-size: 18px; text-transform: uppercase; text-shadow: 2px 2px 0 black; }
+        .switch { position: relative; display: inline-block; width: 66px; height: 34px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--bs-red); transition: .2s; border-radius: 34px; border: 3px solid black; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; border: 3px solid black; }
+        input:checked + .slider { background-color: var(--bs-green); }
+        input:checked + .slider:before { transform: translateX(30px); }
+        .author-info { margin: 20px 0; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 2px dashed #555; }
+        .reset-btn { background: var(--bs-red); color: white; border: 3px solid black; padding: 12px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 16px; cursor: pointer; text-transform: uppercase; }
+
+        /* --- ІКОНКИ ПРОФІЛЮ --- */
+        #icons-screen { background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); z-index: 2600; }
+        .icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 14px; padding: 20px; overflow-y: auto; max-width: 650px; width: 100%; margin: 0 auto; align-content: start; }
+        .icon-card { background: rgba(255,255,255,0.06); border: 3px solid #334155; border-radius: 16px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; position: relative; cursor: pointer; text-align: center; }
+        .icon-card img { width: 76px; height: 76px; object-fit: contain; border-radius: 10px; }
+        .icon-card.locked-icon { opacity: 0.55; cursor: default; }
+        .icon-card.locked-icon img { filter: grayscale(100%) brightness(0.6); }
+        .icon-card.selected-icon { border-color: var(--bs-gold); box-shadow: 0 0 16px rgba(255,204,0,0.65); background: rgba(255,204,0,0.12); }
+        .icon-hint { font-size: 10px; color: #cbd5e1; text-transform: uppercase; line-height: 1.2; text-shadow: 1px 1px 0 #000; }
+        .icon-lock-badge { position: absolute; top: 8px; right: 8px; font-size: 16px; }
+
+        /* --- МЕГАЯЛИНКА + МІНІ-ГРА ЗБІР РЕСУРСІВ --- */
+        #mega-tree-screen { background: radial-gradient(circle at top, #15803d 0%, #064e3b 45%, #022c22 100%); z-index: 2680; }
+        .megatree-header { background: linear-gradient(90deg, #dc2626 0%, #15803d 50%, #dc2626 100%); padding: 12px 50px; text-align: center; border-bottom: 4px solid #000; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .megatree-header .back-btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+        .megatree-header h2 { color: var(--bs-gold); text-shadow: 3px 3px 0 #000; font-size: 22px; text-transform: uppercase; }
+        .megatree-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 16px 20px; overflow-y: auto; }
+        .megatree-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+        .megatree-logo-btn { width: 145px; height: 145px; object-fit: contain; filter: drop-shadow(0 0 22px rgba(255,204,0,0.65)); }
+        .ticket-bar { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.65); border: 2px solid var(--bs-gold); border-radius: 12px; padding: 6px 14px; font-size: 16px; }
+        .ticket-bar img { width: 26px; height: 26px; object-fit: contain; }
+        .megatree-progress-wrap { width: 92%; max-width: 360px; height: 26px; background: rgba(0,0,0,0.7); border: 3px solid #000; border-radius: 16px; overflow: hidden; position: relative; }
+        .megatree-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #ffcc00, #4ade80); transition: width 0.2s; }
+        .megatree-progress-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; text-shadow: 1px 1px 0 #000; }
+        .megatree-play-btn { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #fff; border: 3px solid #000; border-radius: 14px; padding: 11px 22px; font-family: 'Lilita One'; font-size: 17px; text-transform: uppercase; cursor: pointer; box-shadow: 0 5px 0 #075985; display: inline-flex; align-items: center; gap: 8px; text-shadow: 2px 2px 0 #000; }
+        .megatree-play-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #075985; }
+        .megatree-play-btn img { width: 22px; height: 22px; object-fit: contain; }
+        .megatree-gifts-box { background: rgba(0,0,0,0.45); border: 3px solid var(--bs-gold); border-radius: 18px; padding: 12px 16px; width: 95%; max-width: 380px; text-align: center; }
+        .megatree-gifts-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; }
+        .megatree-gifts-row img { width: 50px; height: 50px; object-fit: contain; }
+        .megatree-gifts-count { font-size: 30px; color: var(--bs-gold); text-shadow: 3px 3px 0 #000; }
+        .megatree-open-btn { background: linear-gradient(180deg, #ffcc00 0%, #f59e0b 100%); color: #000; border: 3px solid #000; border-radius: 14px; padding: 11px 20px; width: 100%; font-family: 'Lilita One'; font-size: 17px; text-transform: uppercase; cursor: pointer; box-shadow: 0 5px 0 #92400e; }
+        .megatree-open-btn:disabled { opacity: 0.5; filter: grayscale(0.7); cursor: default; }
+
+        #catch-game-screen { background: radial-gradient(circle at top, #0c4a6e 0%, #020617 100%); z-index: 3000; }
+        .catch-hud { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0,0,0,0.65); border-bottom: 3px solid #000; font-size: 16px; }
+        #catch-canvas { flex: 1; width: 100%; display: block; touch-action: none; }
+        .catch-controls { display: flex; gap: 14px; padding: 12px 16px 18px; background: rgba(0,0,0,0.7); border-top: 3px solid #000; }
+        .catch-ctrl-btn { flex: 1; padding: 16px; font-family: 'Lilita One'; font-size: 24px; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #fff; border: 3px solid #000; border-radius: 14px; box-shadow: 0 5px 0 #075985; user-select: none; }
+        .catch-ctrl-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #075985; }
+
+        /* --- АНІМАЦІЇ ВІДКРИТТЯ --- */
+        .sunburst-rays { position: absolute; width: 200vmax; height: 200vmax; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.14) 0deg 15deg, transparent 15deg 30deg); animation: spinRays 14s linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes spinRays { to { transform: rotate(360deg); } }
+        .tap-hit-anim { animation: tapHit 0.26s ease-out; }
+        @keyframes tapHit { 0% { transform: scale(1); } 35% { transform: scale(0.82) rotate(-7deg); } 70% { transform: scale(1.16) rotate(5deg); } 100% { transform: scale(1); } }
+        .upgrade-pop-anim { animation: upgradePop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes upgradePop { 0% { transform: scale(0.7); filter: brightness(2.2); } 50% { transform: scale(1.3) rotate(5deg); filter: brightness(1.6); } 100% { transform: scale(1); filter: brightness(1); } }
+        .reward-pop-anim { animation: rewardPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; position: relative; z-index: 2; }
+        @keyframes rewardPop { 0% { transform: scale(0.2) translateY(35px); opacity: 0; } 70% { transform: scale(1.08) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+
+        #gift-opening-screen, #starr-drop-screen, #box-opening-screen, #spray-pack-screen { position: fixed; inset: 0; z-index: 5500; display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: background 0.3s ease; }
+        #box-opening-screen { background: rgba(0,0,0,0.95); }
+        #spray-pack-screen { background: radial-gradient(circle, #f57300 0%, #3a0000 100%); }
+        .rarity-banner-title { font-size: 32px; text-transform: uppercase; text-shadow: 3px 3px 0 #000; margin-bottom: 12px; letter-spacing: 1px; z-index: 2; }
+        .taps-hint-pill { margin-top: 18px; font-size: 18px; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.35); padding: 6px 20px; border-radius: 20px; text-shadow: 2px 2px 0 #000; z-index: 2; }
+        .starr-drop-obj, .gift-starr-obj, .spray-pack-obj { width: 215px; height: 215px; object-fit: contain; cursor: pointer; z-index: 2; transition: filter 0.25s ease, transform 0.1s; }
+        .big-box-img { width: 240px; cursor: pointer; filter: drop-shadow(0 0 20px #ffcc00); z-index: 2; }
+        @keyframes box-shake { 0%, 100% { transform: translate(1px, 1px) rotate(0deg); } 25% { transform: translate(-3px, 0px) rotate(2deg); } 50% { transform: translate(3px, 2px) rotate(-2deg); } 75% { transform: translate(-2px, -2px) rotate(1deg); } }
+        .shaking { animation: box-shake 0.3s infinite; }
+        .flash-white { position: fixed; inset: 0; background: white; z-index: 9000; display: none; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+
+        /* --- КАЛЕНДАР --- */
+        #calendar-screen { background: radial-gradient(circle at top, #0284c7 0%, #1e3a8a 45%, #0f172a 100%); z-index: 2600; }
+        .calendar-header { background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); padding: 14px 50px; text-align: center; border-bottom: 4px solid black; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .calendar-header .back-btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+        .calendar-header h2 { color: var(--bs-gold); text-shadow: 3px 3px 0 black; font-size: 22px; text-transform: uppercase; }
+        .calendar-header p { color: #e0f2fe; font-size: 12px; text-shadow: 1px 1px 0 black; margin-top: 2px; }
+        .calendar-grid { flex: 1; overflow-y: auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px; max-width: 720px; width: 100%; margin: 0 auto; align-content: start; }
+        .cal-card { background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); border: 3px solid #000; border-radius: 14px; padding: 8px 6px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 135px; position: relative; box-shadow: 0 5px 0 #0f172a; text-align: center; overflow: hidden; }
+        .cal-day-badge { background: #0f172a; color: var(--bs-gold); font-size: 11px; padding: 2px 10px; border-radius: 8px; border: 2px solid #000; margin-bottom: 4px; }
+        .cal-img-wrap { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+        .cal-img-wrap img { max-width: 56px; max-height: 56px; object-fit: contain; }
+        .cal-label { font-size: 11px; color: #fff; text-shadow: 1px 1px 0 black; line-height: 1.15; text-transform: uppercase; }
+        .cal-status-btn { margin-top: 5px; width: 100%; padding: 3px 4px; border-radius: 7px; border: 2px solid #000; font-size: 10px; text-transform: uppercase; text-shadow: 1px 1px 0 black; }
+        .cal-card.cal-available { background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%); border-color: var(--bs-gold); cursor: pointer; animation: pulseGreen 1.5s infinite; }
+        .cal-card.cal-available .cal-status-btn { background: var(--bs-green); color: white; }
+        .cal-card.cal-locked { opacity: 0.58; filter: grayscale(0.35); }
+        .cal-card.cal-locked .cal-status-btn { background: #334155; color: #cbd5e1; }
+        .cal-card.cal-claimed { opacity: 0.75; border-color: var(--bs-green); }
+        .cal-card.cal-claimed::after { content: '✅'; position: absolute; top: 6px; right: 6px; font-size: 18px; }
+        .cal-card.cal-claimed .cal-status-btn { background: #166534; color: #bbf7d0; }
+        .cal-card.cal-final { grid-column: 1 / -1; min-height: 115px; flex-direction: row; justify-content: space-around; padding: 12px 16px; background: linear-gradient(90deg, #7c2d12 0%, #b45309 50%, #7c2d12 100%); border-color: var(--bs-gold); }
+        .cal-final .cal-final-info { display: flex; flex-direction: column; align-items: center; gap: 5px; max-width: 190px; }
+        .calendar-footer { padding: 10px 16px; background: rgba(0,0,0,0.45); border-top: 3px solid #000; display: flex; justify-content: center; }
+        .cal-test-reset-btn { background: #475569; color: #f8fafc; border: 2px solid #000; border-radius: 10px; padding: 7px 16px; font-family: 'Lilita One'; font-size: 13px; text-transform: uppercase; cursor: pointer; }
+
+        /* --- ОНОВЛЕНИЙ ВІЗУАЛ ЛІГИ СПРЕЇВ --- */
+        #league-screen {
+            background:
+                repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 14px, transparent 14px, transparent 28px),
+                radial-gradient(circle at 50% 18%, #4338ca 0%, #1e1b4b 45%, #090d1a 100%);
+        }
+        .league-header {
+            background: linear-gradient(180deg, #7c3aed 0%, #4c1d95 100%);
+            padding: 14px 56px; text-align: center; border-bottom: 4px solid #000;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.28);
+            position: relative; display: flex; align-items: center; justify-content: center; min-height: 64px;
+        }
+        .league-header .back-btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+        .league-header h2 { font-size: 26px; letter-spacing: 1px; text-shadow: 3px 3px 0 #000, 0 0 14px rgba(192,132,252,0.6); text-transform: uppercase; }
+
+        .league-stats-panel {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.68) 100%);
+            margin: 12px auto 4px; width: 92%; max-width: 430px;
+            padding: 14px 16px; text-align: center;
+            border: 3px solid #000; border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.12);
+        }
+        .league-rank-headline { font-size: 22px; color: var(--bs-gold); text-shadow: 2px 2px 0 #000; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .league-timer-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 20px; padding: 4px 12px; font-size: 13px; color: #ffedad;
+            text-shadow: 1px 1px 0 #000; margin-bottom: 8px;
+        }
+        .league-pts-label { font-size: 14px; color: #e2e8f0; text-shadow: 1px 1px 0 #000; margin-bottom: 5px; }
+        .league-progress-bg {
+            width: 100%; height: 26px; background: #0f172a;
+            border: 3px solid #000; border-radius: 14px; margin: 0 auto 10px;
+            overflow: hidden; position: relative; box-shadow: inset 0 3px 6px rgba(0,0,0,0.7);
+        }
+        .league-progress-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 55%, #5b21b6 100%);
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.35);
+            transition: width 0.3s ease;
+        }
+        .league-progress-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; text-shadow: 2px 2px 0 #000; }
+
+        .pro-pass-entry-btn {
+            width: 100%; justify-content: center;
+            background: linear-gradient(90deg, #0284c7 0%, #2563eb 48%, #7c3aed 100%);
+            border: 3px solid var(--bs-gold); border-radius: 14px; padding: 10px 16px;
+            display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+            box-shadow: 0 5px 0 #1e1b4b, 0 0 16px rgba(255,204,0,0.35), inset 0 2px 0 rgba(255,255,255,0.3);
+            color: white; font-family: 'Lilita One'; font-size: 15px; text-transform: uppercase; text-shadow: 2px 2px 0 #000;
+            transition: transform 0.1s;
+        }
+        .pro-pass-entry-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1e1b4b; }
+        .pro-pass-entry-btn img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6)); }
+
+        .league-track-container { flex: 1; width: 100%; overflow-x: auto; overflow-y: hidden; display: flex; align-items: center; padding: 10px 0; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; }
+        .league-track-container::-webkit-scrollbar { display: none; }
+        .league-track { display: flex; align-items: center; gap: 48px; padding: 0 45px; width: max-content; }
+        .league-node {
+            position: relative; width: 142px; min-height: 180px; padding: 12px 8px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border: 4px solid #334155; border-radius: 22px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.12);
+            scroll-snap-align: center; flex-shrink: 0;
+        }
+        .league-node.active-rank {
+            border-color: var(--bs-gold);
+            background: linear-gradient(180deg, rgba(255, 204, 0, 0.2) 0%, rgba(30, 27, 75, 0.92) 100%);
+            box-shadow: 0 0 26px rgba(255, 204, 0, 0.6), 0 8px 18px rgba(0,0,0,0.6);
+            transform: scale(1.05);
+        }
+        .league-node:not(:last-child)::after { content: ''; position: absolute; right: -52px; top: 50%; width: 48px; height: 10px; background: #1e293b; border-top: 2px solid #000; border-bottom: 2px solid #000; transform: translateY(-50%); z-index: -1; }
+        .league-node img.rank-logo { width: 80px; height: 80px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); }
+        .league-node h3 { font-size: 16px; color: var(--bs-gold); text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+        .rank-pts-req { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+        .rank-token-reward { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,0,0,0.65); border: 2px solid #38bdf8; border-radius: 10px; padding: 3px 9px; margin-top: 6px; font-size: 12px; }
+        .rank-token-reward img { width: 16px; height: 16px; object-fit: contain; }
+
+        .league-play-btn-container {
+            padding: 14px 20px 20px; display: flex; justify-content: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 100%);
+        }
+        .play-btn-animated {
+            background: linear-gradient(180deg, #ffe033 0%, #ffcc00 55%, #eab308 100%);
+            color: #111; border: 4px solid #000; border-radius: 18px;
+            padding: 14px 76px; font-family: 'Lilita One'; font-size: 28px; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 7px 0 #a16207, 0 12px 24px rgba(0,0,0,0.6), inset 0 3px 0 rgba(255,255,255,0.55);
+            transition: transform 0.1s;
+        }
+        .play-btn-animated:active { transform: translateY(5px); box-shadow: 0 2px 0 #a16207; }
+
+        /* Бій 3-в-ряд проти бота */
+        #minigame-screen { background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%); align-items: center; justify-content: space-between; padding: 12px 10px 18px; }
+        .battle-fighters { width: 100%; max-width: 400px; display: flex; justify-content: space-between; gap: 10px; }
+        .fighter-box { flex: 1; background: rgba(0,0,0,0.55); border: 3px solid #334155; border-radius: 14px; padding: 8px 10px; text-align: center; }
+        .fighter-box.bot { border-color: var(--bs-red); }
+        .fighter-box.player { border-color: var(--bs-green); }
+        .hp-bar-bg { width: 100%; height: 16px; background: #1e293b; border: 2px solid #000; border-radius: 8px; overflow: hidden; margin-top: 5px; position: relative; }
+        .hp-bar-fill { height: 100%; width: 100%; transition: width 0.3s ease; }
+        .hp-bar-fill.player-hp { background: linear-gradient(90deg, #22c55e, #4ade80); }
+        .hp-bar-fill.bot-hp { background: linear-gradient(90deg, #dc2626, #f87171); }
+        .battle-turn-status { font-size: 15px; color: var(--bs-gold); text-shadow: 2px 2px 0 #000; text-transform: uppercase; min-height: 22px; text-align: center; }
+        .match3-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 94vw; max-width: 360px; background: rgba(0,0,0,0.55); padding: 8px; border-radius: 16px; border: 3px solid #475569; }
+        .m3-cell { aspect-ratio: 1/1; background: #1e293b; border: 2px solid #334155; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
+        .m3-cell img { width: 78%; height: 78%; object-fit: contain; pointer-events: none; }
+        .m3-cell.selected { border-color: var(--bs-gold); background: rgba(255,204,0,0.22); transform: scale(1.08); box-shadow: 0 0 12px var(--bs-gold); }
+
+        /* --- PRO PASS & SPRAY PASS --- */
+        #pro-pass-screen { background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%); z-index: 2650; align-items: center; }
+        .pro-banner { width: 95%; max-width: 480px; height: 105px; background: linear-gradient(90deg, #4338ca 0%, #0284c7 50%, #4338ca 100%); border: 3px solid var(--bs-gold); border-radius: 15px; margin: 10px auto 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+        .pass-columns-header { display: flex; width: 100%; max-width: 450px; justify-content: space-between; padding: 0 12px 4px; font-size: 12px; color: #cbd5e1; text-transform: uppercase; text-shadow: 1px 1px 0 #000; }
 
         #spray-pass-screen { position: fixed; inset: 0; background: #1e1e2f; z-index: 2500; display: none; flex-direction: column; }
         .pass-tabs { display: flex; background: #111; border-bottom: 3px solid black; }
         .pass-tab { flex: 1; padding: 15px; text-align: center; color: #666; cursor: pointer; font-size: 18px; text-transform: uppercase; }
         .pass-tab.active { color: white; background: rgba(255,255,255,0.05); border-bottom: 4px solid var(--bs-gold); }
+        .season-banner { width: 95%; max-width: 480px; height: 105px; background: linear-gradient(90deg, #0284c7 0%, #1e3a8a 50%, #0284c7 100%); border: 3px solid black; border-radius: 15px; margin: 10px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+        .season-num-badge { background: #dc2626; color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 8px; border: 2px solid #000; text-transform: uppercase; margin-bottom: 3px; position: relative; z-index: 2; }
+        .banner-deco { position: absolute; height: 70px; width: 70px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+        .banner-deco-left { left: 52px; }
+        .banner-deco-right { right: 12px; }
+        .buy-pass-plus-btn { background: linear-gradient(180deg, #ffcc00 0%, #f57300 100%); border: 2px solid black; border-radius: 10px; padding: 6px 18px; color: black; font-size: 13px; text-transform: uppercase; margin-bottom: 8px; cursor: pointer; box-shadow: 0 4px 0 #92400e; display: flex; align-items: center; gap: 6px; font-family: 'Lilita One'; }
 
-        .season-banner { width: 95%; max-width: 480px; height: 100px; background: linear-gradient(90deg, #b45309 0%, #78350f 100%); border: 3px solid black; border-radius: 15px; margin: 10px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
-        .banner-deco { position: absolute; height: 110%; bottom: -10px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5)); }
-        .banner-deco-left { left: 10px; }
-        .banner-deco-right { right: 10px; }
-        
-        .buy-pass-plus-btn { background: linear-gradient(180deg, #ffcc00 0%, #f57300 100%); border: 2px solid black; border-radius: 10px; padding: 5px 20px; color: black; font-size: 14px; text-transform: uppercase; margin-bottom: 10px; cursor: pointer; box-shadow: 0 4px 0 #92400e; display: flex; align-items: center; gap: 5px; position: relative; z-index: 1; }
-        .buy-pass-plus-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #92400e; }
+        #pass-purchase-overlay, #pro-pass-purchase-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 7000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .purchase-card-bp { background: linear-gradient(180deg, #6c34e0 0%, #2f177c 100%); border: 5px solid var(--bs-gold); border-radius: 25px; width: 90%; max-width: 420px; padding: 28px; text-align: center; }
+        .purchase-title-bp { font-size: 28px; color: white; text-transform: uppercase; text-shadow: 3px 3px 0 #000; margin-bottom: 20px; }
+        .purchase-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        .purchase-item-bp { background: rgba(0,0,0,0.5); border: 3px solid #6c34e0; border-radius: 15px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 110px; }
+        .purchase-item-bp img { max-width: 68px; max-height: 68px; margin-bottom: 6px; object-fit: contain; }
+        .purchase-item-bp span { font-size: 12px; text-transform: uppercase; }
+        .confirm-buy-bp { background: linear-gradient(180deg, #66bb6a 0%, #388e3c 100%); color: white; border: 3px solid black; padding: 12px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .decline-buy-bp { background: linear-gradient(180deg, #ef5350 0%, #c62828 100%); color: white; border: 3px solid black; padding: 10px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 16px; cursor: pointer; margin-top: 12px; }
 
-        #pass-purchase-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 7000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .purchase-card-bp { background: linear-gradient(180deg, #6c34e0 0%, #2f177c 100%); border: 5px solid var(--bs-gold); border-radius: 25px; width: 90%; max-width: 420px; padding: 30px; text-align: center; box-shadow: 0 10px 0 rgba(0,0,0,0.5), 0 0 30px rgba(255,204,0,0.4); position: relative; overflow: hidden; }
-        .purchase-card-bp::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%); pointer-events: none; }
-        .purchase-title-bp { font-size: 32px; color: white; text-transform: uppercase; text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; margin-bottom: 25px; position: relative; z-index: 1; }
-        .purchase-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; align-items: stretch; position: relative; z-index: 1; }
-        .purchase-item-bp { background: rgba(0,0,0,0.5); border: 3px solid #6c34e0; border-radius: 15px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 110px; }
-        .purchase-item-bp::before { content: ''; position: absolute; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; top: -10px; z-index: 0; }
-        .purchase-item-bp img { max-width: 70px; max-height: 70px; margin-bottom: 8px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5)); }
-        .purchase-item-bp span { font-size: 13px; text-transform: uppercase; color: #fff; text-shadow: 1px 1px 0 black; position: relative; z-index: 1; font-weight: bold; }
-        .confirm-buy-bp { background: linear-gradient(180deg, #66bb6a 0%, #388e3c 100%); color: white; border: 3px solid black; padding: 12px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 20px; cursor: pointer; text-transform: uppercase; text-shadow: 2px 2px 0 black; box-shadow: 0 6px 0 #1b5e20; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; position: relative; z-index: 1; }
-        .confirm-buy-bp:active { transform: translateY(3px); box-shadow: 0 3px 0 #1b5e20; }
-        .decline-buy-bp { background: linear-gradient(180deg, #ef5350 0%, #c62828 100%); color: white; border: 3px solid black; padding: 10px; width: 100%; border-radius: 12px; font-family: 'Lilita One'; font-size: 16px; cursor: pointer; text-transform: uppercase; text-shadow: 1px 1px 0 black; margin-top: 15px; box-shadow: 0 6px 0 #7f0000; transition: 0.1s; position: relative; z-index: 1; }
-        .decline-buy-bp:active { transform: translateY(3px); box-shadow: 0 3px 0 #7f0000; }
-
-        .token-progress-container { width: 95%; max-width: 480px; height: 28px; background: #333; border: 2px solid black; border-radius: 20px; margin: 0 auto 15px; position: relative; overflow: hidden; }
+        .token-progress-container { width: 95%; max-width: 480px; height: 28px; background: #333; border: 2px solid black; border-radius: 20px; margin: 0 auto 10px; position: relative; overflow: hidden; }
         .token-bar { height: 100%; background: linear-gradient(90deg, #34d399, #10b981); width: 0%; transition: 0.3s; }
-        .token-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; text-shadow: 1px 1px 0 black; }
-
-        .pass-content { flex: 1; overflow-y: auto; padding: 15px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .token-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; text-shadow: 1px 1px 0 black; }
+        .pass-content { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
         .tier-row { display: flex; width: 100%; max-width: 450px; gap: 10px; }
         .tier-card { flex: 1; background: rgba(255,255,255,0.05); border: 3px solid #333; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; position: relative; min-height: 95px; text-align: center; }
         .tier-card.locked::after { content: '🔒'; position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; font-size: 24px; border-radius: 9px; }
         .tier-card.dimmed { opacity: 0.5; }
         .tier-card.claimable { border-color: var(--bs-green); cursor: pointer; animation: pulseGreen 1.5s infinite; }
-        @keyframes pulseGreen { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes pulseGreen { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
         .tier-card.claimed::after { content: '✅'; position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; font-size: 30px; border-radius: 9px; }
-        .tier-num { width: 45px; height: 45px; background: #555; border: 2px solid black; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; align-self: center; }
+        .tier-num { width: 45px; height: 45px; background: #555; border: 2px solid black; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; align-self: center; flex-shrink: 0; }
         .tier-num.reached { background: var(--bs-gold); color: black; }
 
         .quests-container { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-        .quest-card { background: #2d2d44; border: 3px solid black; border-radius: 12px; width: 100%; max-width: 480px; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: relative; }
-        .quest-info h4 { margin: 0; color: #fff; font-size: 16px; }
-        .quest-reward { color: var(--bs-gold); font-size: 18px; }
+        .quest-card { background: #2d2d44; border: 3px solid black; border-radius: 12px; width: 100%; max-width: 480px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
 
+        /* --- МАГАЗИН ТА СПРЕЇ --- */
         #shop-screen { position: fixed; inset: 0; background: radial-gradient(circle, #0056b3 0%, #001a33 100%); z-index: 2000; display: none; flex-direction: column; }
         .shop-header { background: #b359ff; padding: 15px 50px; text-align: center; border-bottom: 4px solid black; position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; }
         .shop-header .back-btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
         .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 16px; flex: 1; align-content: start; overflow-y: auto; max-width: 900px; width: 100%; margin: 0 auto; }
-        .offer-banner { min-height: 175px; background: var(--shop-blue); border: 3px solid black; border-radius: 14px; box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 5px 0 var(--shop-dark-blue); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 10px; cursor: pointer; transition: transform 0.1s; position: relative; }
-        .offer-banner:active { transform: translateY(2px); }
-        .offer-banner.claimed-offer { opacity: 0.6; cursor: default; filter: grayscale(0.8); pointer-events: none; }
-        .offer-banner > img { height: 68px; width: auto; max-width: 85%; object-fit: contain; flex-shrink: 0; }
-        
-        .mega-drop-offer { background: linear-gradient(135deg, #f57300 0%, #b45309 100%) !important; box-shadow: inset 0 0 20px rgba(255,204,0,0.4), 0 5px 0 #78350f !important; animation: megaPulse 2s infinite alternate; }
-        @keyframes megaPulse { 0% { transform: scale(1); } 100% { transform: scale(1.02); } }
-        
-        .offer-label { color: white; font-size: 12px; line-height: 1.2; text-align: center; text-shadow: 1px 1px 0 black; background: rgba(0,0,0,0.4); width: 100%; border-radius: 6px; padding: 4px 6px; z-index: 2; }
-        .offer-subtext { font-size: 11px; color: #ffedad; text-align: center; text-shadow: 1px 1px 0 black; z-index: 2; line-height: 1.1; }
-        .offer-btn { background: var(--bs-green); border: 2px solid black; color: white; padding: 5px 10px; border-radius: 8px; font-size: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; z-index: 2; text-shadow: 1px 1px 0 black; margin-top: auto; }
+        .offer-banner { min-height: 175px; background: var(--shop-blue); border: 3px solid black; border-radius: 14px; box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 5px 0 var(--shop-dark-blue); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 10px; cursor: pointer; position: relative; }
+        .offer-banner.claimed-offer { opacity: 0.6; pointer-events: none; filter: grayscale(0.8); }
+        .offer-banner > img { height: 68px; width: auto; max-width: 85%; object-fit: contain; }
+        .mega-drop-offer { background: linear-gradient(135deg, #f57300 0%, #b45309 100%) !important; }
+        .bundle-offer { background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%) !important; border-color: var(--bs-gold) !important; }
+        .bundle-imgs { display: flex; align-items: center; justify-content: center; gap: 6px; height: 68px; }
+        .bundle-imgs img { height: 58px; width: auto; max-width: 58px; object-fit: contain; }
+        .discount-badge { position: absolute; top: -8px; right: -8px; background: #ffcc00; color: #000; border: 2px solid #000; border-radius: 8px; padding: 2px 6px; font-size: 11px; transform: rotate(8deg); z-index: 5; }
+        .old-price { text-decoration: line-through; color: #fca5a5; font-size: 11px; margin-right: 4px; }
+        .offer-label { color: white; font-size: 12px; text-align: center; text-shadow: 1px 1px 0 black; background: rgba(0,0,0,0.4); width: 100%; border-radius: 6px; padding: 4px 6px; }
+        .offer-subtext { font-size: 11px; color: #ffedad; text-align: center; text-shadow: 1px 1px 0 black; }
+        .offer-btn { background: var(--bs-green); border: 2px solid black; color: white; padding: 5px 10px; border-radius: 8px; font-size: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; text-shadow: 1px 1px 0 black; margin-top: auto; }
         .offer-btn img { width: 14px; height: 14px; object-fit: contain; }
 
         #sprays-screen { position: fixed; inset: 0; background: #0f172a; padding: 20px; overflow-y: auto; z-index: 2000; display: none; flex-direction: column; }
@@ -178,36 +351,14 @@
         .spray-card.locked-spray { opacity: 0.4; filter: grayscale(100%); }
         .selected-card { border-color: var(--bs-gold) !important; box-shadow: 0 0 15px var(--bs-gold); }
         .rarity-tag { position: absolute; bottom: -8px; font-size: 9px; padding: 2px 6px; border-radius: 8px; color: black; font-weight: bold; text-transform: uppercase; border: 1px solid black; }
-
-        #starr-drop-screen, #box-opening-screen, #spray-pack-screen { position: fixed; inset: 0; z-index: 4000; display: none; flex-direction: column; align-items: center; justify-content: center; }
-        #starr-drop-screen { background: radial-gradient(circle, #3a1a78 0%, #0a0314 100%); }
-        #box-opening-screen { background: rgba(0,0,0,0.95); z-index: 5000; }
-        #spray-pack-screen { background: radial-gradient(circle, #f57300 0%, #3a0000 100%); }
-        
-        .starr-drop-obj { width: 220px; cursor: pointer; }
-        .spray-pack-obj { width: 220px; cursor: pointer; filter: drop-shadow(0 0 20px #ffcc00); transition: transform 0.1s; }
-        .spray-pack-obj:active { transform: scale(0.9); }
-        .big-box-img { width: 250px; cursor: pointer; filter: drop-shadow(0 0 20px #ffcc00); transition: 0.1s; }
-
-        @keyframes box-shake {
-            0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); }
-            30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); }
-            60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); }
-            90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); }
-        }
-        .shaking { animation: box-shake 0.4s infinite; }
-        .flash-white { position: fixed; inset: 0; background: white; z-index: 5001; display: none; opacity: 0; pointer-events: none; }
-
-        .back-btn { background: var(--bs-red); color: white; border: 3px solid black; padding: 8px 16px; border-radius: 10px; cursor: pointer; text-transform: uppercase; font-family: 'Lilita One'; }
-        .drop-counter-badge { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); border: 3px solid var(--bs-gold); padding: 8px 15px; border-radius: 12px; font-size: 20px; text-shadow: 1px 1px 0 black; color: white; display: none; }
     </style>
 </head>
 <body>
 
-    <audio id="menu-music" src="Snd/brawzaarmenu01.mp3" loop></audio>
+    <audio id="menu-music" src="Snd/brawlidays.mp3" loop></audio>
 
     <div id="loading-screen">
-        <div class="loading-top-group"><div class="hourglass-spinner">⏳</div><h1 class="loading-logo">Spray clisker</h1></div>
+        <div class="loading-top-group"><div class="hourglass-spinner">⏳</div></div>
         <div class="loading-bottom-group"><div class="loading-bar-container"><div class="loading-bar-fill" id="loading-progress"></div></div><p class="loading-text" id="loading-text">Завантаження... 0%</p></div>
         <div id="maintenance-banner"><h2>🛠 ТЕХНІЧНА ПЕРЕРВА 🛠</h2><p>Гра тимчасово недоступна. Ми працюємо над оновленням, скоро повернемось!</p></div>
     </div>
@@ -215,10 +366,17 @@
     <div class="flash-white" id="screen-flash"></div>
 
     <div id="game-screen">
-        <div class="currency-panel">
-            <div class="currency-item"><img src="Img/coin.png" class="currency-icon"><span id="coins-val">0</span></div>
-            <div class="currency-item"><img src="Img/image1194.png" class="currency-icon"><span id="gems-val">100</span></div>
-            <div class="currency-item"><img src="Img/icon_bling.png" class="currency-icon"><span id="blings-val">50</span></div>
+        <canvas id="snow-canvas"></canvas>
+
+        <div class="top-left-bar">
+            <div class="profile-icon-btn" onclick="showScreen('icons-screen')" title="Колекція іконок">
+                <img src="Img/player_icon_clawmachine.png" id="active-profile-icon" draggable="false">
+            </div>
+            <div class="currency-panel">
+                <div class="currency-item"><img src="Img/coin.png" class="currency-icon"><span id="coins-val">0</span></div>
+                <div class="currency-item"><img src="Img/image1194.png" class="currency-icon"><span id="gems-val">100</span></div>
+                <div class="currency-item"><img src="Img/icon_bling.png" class="currency-icon"><span id="blings-val">50</span></div>
+            </div>
         </div>
         <img src="Img/settings.png" class="settings-btn" onclick="toggleSettings(true)" draggable="false">
 
@@ -228,46 +386,209 @@
             <button class="menu-btn shop-btn" onclick="openShop()">Магазин</button>
             <button class="menu-btn sprays-menu-btn" onclick="showScreen('sprays-screen')">Спреї</button>
             <button class="menu-btn league-btn" onclick="showScreen('league-screen'); updateLeagueUI();">Ліга спреїв</button>
+            <button class="menu-btn calendar-btn" onclick="showScreen('calendar-screen')">🎁 Календар</button>
+            <button class="menu-btn megatree-btn" onclick="showScreen('mega-tree-screen')">
+                <img src="Img/spray_brawlidays26_4.png"> Мегаялинка
+            </button>
         </div>
 
         <div class="bottom-container">
             <img src="Img/image2333.png" class="starr-drop-btn" onclick="openStarrDrop(1)">
             <img src="Img/spraypack.png" style="width:75px; cursor:pointer;" onclick="openSprayPack()">
-            <button class="pass-btn" onclick="showScreen('spray-pass-screen')"><img src="Img/player_icon_bp_sandsoftime.png" style="position:absolute; left:5px; width:45px;">SPRAY PASS</button>
+            <button class="pass-btn" onclick="showScreen('spray-pass-screen')">
+                <img src="Img/player_icon_xmas_panoro.png" style="position:absolute; left:6px; width:44px;">
+                <span>SPRAY PASS</span>
+                <small>6-Й СЕЗОН</small>
+            </button>
         </div>
     </div>
 
+    <!-- МЕГАЯЛИНКА -->
+    <div id="mega-tree-screen" class="modal-fullscreen">
+        <div class="megatree-header">
+            <button class="back-btn" onclick="showScreen('game-screen')">←</button>
+            <h2>🎄 МЕГАЯЛИНКА 🎄</h2>
+            <p>⏳ ДО КІНЦЯ ПОДІЇ: <span id="megatree-timer-text" style="color:var(--bs-gold);">Обчислення...</span></p>
+        </div>
+        <div class="megatree-body">
+            <div class="megatree-hero">
+                <img src="Img/spray_brawlidays26_4.png" class="megatree-logo-btn" draggable="false">
+                <div class="ticket-bar">
+                    <img src="Img/play_button_ticket_icon.png">
+                    <span>БІЛЕТИ: <b id="tickets-val" style="color:var(--bs-gold);">5</b></span>
+                </div>
+                <div class="megatree-progress-wrap">
+                    <div class="megatree-progress-fill" id="megatree-progress-fill"></div>
+                    <div class="megatree-progress-text" id="megatree-progress-text">0 / 100 ОЧОК</div>
+                </div>
+                <button class="megatree-play-btn" onclick="startCatchMinigame()">
+                    <img src="Img/play_button_ticket_icon.png"> ГРАТИ (1 БІЛЕТ)
+                </button>
+            </div>
+
+            <div class="megatree-gifts-box">
+                <div style="font-size:14px; color:#dcfce7; text-transform:uppercase; text-shadow:1px 1px 0 #000;">ПОДАРУНКІВ ПІД ЯЛИНКОЮ:</div>
+                <div class="megatree-gifts-row">
+                    <img src="Img/giftstarr.png">
+                    <span class="megatree-gifts-count" id="megatree-gifts-count">0</span>
+                </div>
+                <button class="megatree-open-btn" id="megatree-open-btn" onclick="openMegaTreeGifts()">ВІДКРИТИ ПОДАРУНКИ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МІНІ-ГРА: ЗБІР РЕСУРСІВ -->
+    <div id="catch-game-screen" class="modal-fullscreen">
+        <div class="catch-hud">
+            <span>⏱ <b id="catch-timer" style="color:var(--bs-red);">25</b>с</span>
+            <span>🎄 ОЧКИ: <b id="catch-score" style="color:var(--bs-gold);">0</b></span>
+            <button class="back-btn" style="padding:4px 10px; font-size:12px;" onclick="endCatchMinigame(true)">ВИЙТИ</button>
+        </div>
+        <canvas id="catch-canvas"></canvas>
+        <div class="catch-controls">
+            <button class="catch-ctrl-btn" id="catch-left-btn">◀</button>
+            <button class="catch-ctrl-btn" id="catch-right-btn">▶</button>
+        </div>
+    </div>
+
+    <!-- ВІДКРИТТЯ ПОДАРУНКІВ МЕГАЯЛИНКИ -->
+    <div id="gift-opening-screen">
+        <div class="sunburst-rays"></div>
+        <div class="drop-counter-badge" id="gift-counter-display">ЗАЛИШИЛОСЬ: 1</div>
+        <h2 class="rarity-banner-title" id="gift-rarity-title">РІДКІСНИЙ</h2>
+        <img src="Img/giftstarr.png" class="gift-starr-obj" id="gift-starr-img" onclick="tapMegaGift()">
+        <div class="taps-hint-pill" id="gift-taps-hint">НАТИСНИ: 4</div>
+
+        <div id="gift-reward" class="reward-pop-anim" style="display:none; text-align:center;">
+            <div style="border:5px solid white; padding:24px; border-radius:24px; background:rgba(0,0,0,0.5);" id="gift-border">
+                <img id="gift-res-img" src="" style="width:115px;">
+            </div>
+            <h2 id="gift-res-amount" style="margin-top:14px; font-size:30px; color:#fff; text-shadow:3px 3px 0 #000;"></h2>
+            <h3 id="gift-res-rarity" style="margin-top:4px; text-transform:uppercase; font-size:18px; text-shadow:2px 2px 0 #000;"></h3>
+            <button class="back-btn" style="margin-top:22px; padding:12px 42px; font-size:20px;" onclick="nextMegaGift()">ОК</button>
+        </div>
+    </div>
+
+    <!-- КОЛЕКЦІЯ ІКОНОК ПРОФІЛЮ -->
+    <div id="icons-screen" class="modal-fullscreen">
+        <div class="shop-header" style="background: #0284c7;">
+            <button class="back-btn" onclick="showScreen('game-screen')">←</button>
+            <h2 style="text-shadow:2px 2px 0 black; text-transform:uppercase;">ІКОНКИ ПРОФІЛЮ</h2>
+        </div>
+        <div class="icons-grid" id="icons-grid"></div>
+    </div>
+
+    <!-- КАЛЕНДАР ПОДАРУНКІВ -->
+    <div id="calendar-screen" class="modal-fullscreen">
+        <div class="calendar-header">
+            <button class="back-btn" onclick="showScreen('game-screen')">←</button>
+            <h2>🎄 КАЛЕНДАР ПОДАРУНКІВ 🎄</h2>
+            <p>14 ДНІВ БРАВЛІДЕЙС • ОНОВЛЕННЯ ЩОДНЯ ОБ 11:00 (КИЇВ)</p>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+
+    <!-- ЛІГА СПРЕЇВ (ОНОВЛЕНИЙ ВІЗУАЛ) -->
     <div id="league-screen" class="modal-fullscreen">
-        <div class="shop-header" style="background: var(--league-purple);"><button class="back-btn" style="position:absolute; left:10px; top:12px;" onclick="showScreen('game-screen')">←</button><h2 style="text-shadow:2px 2px 0 black; text-transform:uppercase;">ЛІГА СПРЕЇВ</h2></div>
+        <div class="league-header">
+            <button class="back-btn" onclick="showScreen('game-screen')">←</button>
+            <h2>ЛІГА СПРЕЇВ</h2>
+        </div>
         <div class="league-stats-panel">
-            <h3 style="color:var(--bs-gold); margin-bottom:5px;">РАНГ: <span id="league-rank-name" style="color:white;">БРОНЗА</span></h3>
-            <div style="color: #ffedad; font-size: 16px; margin-bottom: 10px; text-shadow: 1px 1px 0 black;">⏳ Кінець сезону: <span id="league-timer-text" style="color: var(--bs-green);">Обчислення...</span></div>
-            <p>ОЧКИ: <span id="league-pts-text">0 / 100</span></p>
+            <div class="league-rank-headline">РАНГ: <span id="league-rank-name" style="color:white;">БРОНЗА</span></div>
+            <div class="league-timer-pill">⏳ Кінець сезону: <span id="league-timer-text" style="color: var(--bs-green);">Обчислення...</span></div>
+            <div class="league-pts-label">ОЧКИ: <span id="league-pts-text" style="color:#fff;">0 / 100</span></div>
             <div class="league-progress-bg"><div class="league-progress-fill" id="league-progress-fill"></div><div class="league-progress-text" id="league-progress-text">0%</div></div>
+            
+            <button class="pro-pass-entry-btn" onclick="showScreen('pro-pass-screen')">
+                <img src="Img/icon_ranked_point.png">
+                <span>PRO PASS • 1-Й СЕЗОН</span>
+                <span id="league-pro-tokens-badge" style="color:var(--bs-gold);">(0)</span>
+            </button>
         </div>
         <div class="league-track-container"><div class="league-track" id="league-track"></div></div>
-        <div class="league-play-btn-container"><button class="play-btn-animated" onclick="startMinigame()">ГРАТИ</button></div>
+        <div class="league-play-btn-container"><button class="play-btn-animated" onclick="startMatch3Battle()">ГРАТИ</button></div>
     </div>
 
+    <!-- PRO PASS -->
+    <div id="pro-pass-screen" class="modal-fullscreen">
+        <div class="pro-banner">
+            <img src="Img/player_icon_stu_xmas.png" class="banner-deco banner-deco-left" style="width:62px; height:62px;">
+            <img src="Img/spray_brawlidays26_6.png" class="banner-deco banner-deco-right" style="width:62px; height:62px;">
+            <button class="back-btn" style="position:absolute; left:10px; top:10px; padding:4px 10px; z-index:10;" onclick="showScreen('league-screen')">←</button>
+            <div class="season-num-badge" style="background:#7c3aed;">PRO PASS • 1-Й СЕЗОН</div>
+            <h2 style="color:var(--bs-gold); text-shadow:2px 2px 0 black; position:relative; z-index:1;">БРАВЛІДЕЙС</h2>
+        </div>
+        <div style="color: #e0f2fe; font-size: 13px; margin-bottom: 6px; text-shadow: 1px 1px 0 black; text-transform: uppercase;">
+            ⏳ Новий Pro Pass: <span id="pro-pass-timer-text" style="color: var(--bs-gold);">Обчислення...</span>
+        </div>
+        <button id="buy-pro-pass-btn" class="buy-pass-plus-btn" onclick="showProPassPurchasePopup()">
+            🎄 АКТИВУВАТИ PRO PASS: <span class="old-price" style="color:#7f1d1d;">199</span> 100 <img src="Img/image1194.png" style="width:16px;">
+        </button>
+        <div class="token-progress-container">
+            <div class="token-bar" id="pro-token-bar" style="background: linear-gradient(90deg, #38bdf8, #8b5cf6);"></div>
+            <div class="token-text" id="pro-token-text">
+                <img src="Img/icon_ranked_point.png" style="width:16px; height:16px;"> 0 / 100 (Рівень 1 / 80)
+            </div>
+        </div>
+        <div class="pass-columns-header"><span>БЕЗКОШТОВНО</span><span>PRO PASS ⭐</span></div>
+        <div class="pass-content" id="pro-pass-items-container"></div>
+    </div>
+
+    <div id="pro-pass-purchase-overlay">
+        <div class="purchase-card-bp" style="background: linear-gradient(180deg, #1d4ed8 0%, #1e1b4b 100%);">
+            <h2 class="purchase-title-bp">PRO PASS • 1-Й СЕЗОН</h2>
+            <div style="color:var(--bs-gold); font-size:14px; margin:-12px 0 18px; text-shadow:1px 1px 0 #000;">🎄 НОВОРІЧНА ЗНИЖКА!</div>
+            <div class="purchase-items-grid">
+                <div class="purchase-item-bp"><img src="Img/player_icon_stu_xmas.png"><span>Іконка</span></div>
+                <div class="purchase-item-bp"><img src="Img/spray_brawlidays26_6.png"><span>Спрей</span></div>
+                <div class="purchase-item-bp"><img src="Img/trophy_brawlbox.png"><span>Скриня</span></div>
+            </div>
+            <button class="confirm-buy-bp" onclick="confirmProPassPurchase()">
+                КУПИТИ ЗА <span class="old-price" style="color:#fecaca; font-size:15px;">199</span> 100 <img src="Img/image1194.png" style="width:18px;">
+            </button>
+            <button class="decline-buy-bp" onclick="closeProPassPurchasePopup()">ВІДХИЛИТИ</button>
+        </div>
+    </div>
+
+    <!-- РАНГОВИЙ БІЙ: 3 В РЯД ПРОТИ БОТА -->
     <div id="minigame-screen" class="modal-fullscreen">
-        <h2 style="color:white; text-shadow:2px 2px 0 black; margin-bottom:10px;">ЗНАЙДИ 3 ТАКИХ:</h2><div class="target-box"><img id="minigame-target-img" src="" style="width:70px; height:70px; object-fit:contain;"></div>
-        <h3 style="color:white; margin-top:10px; font-size:24px;">ЧАС: <span id="minigame-timer" style="color:var(--bs-red);">60</span> сек</h3>
-        <div class="minigame-cards-grid" id="minigame-cards-grid"></div>
+        <div class="battle-fighters">
+            <div class="fighter-box player">
+                <div style="font-size:14px; color:var(--bs-green);">ТИ (HP: <span id="player-hp-val">100</span>)</div>
+                <div class="hp-bar-bg"><div class="hp-bar-fill player-hp" id="player-hp-bar"></div></div>
+            </div>
+            <div class="fighter-box bot">
+                <div style="font-size:14px; color:var(--bs-red);">БОТ (HP: <span id="bot-hp-val">100</span>)</div>
+                <div class="hp-bar-bg"><div class="hp-bar-fill bot-hp" id="bot-hp-bar"></div></div>
+            </div>
+        </div>
+        <div class="battle-turn-status" id="battle-turn-status">ТВІЙ ХІД! ЗБЕРИ 3 В РЯД</div>
+        <div class="match3-board" id="match3-board"></div>
+        <button class="back-btn" onclick="endMatch3Battle(false)">ЗДАТИСЯ</button>
     </div>
 
+    <!-- НАЛАШТУВАННЯ -->
     <div id="settings-overlay">
         <div class="settings-card">
             <button class="back-btn" style="position:absolute; right:-10px; top:-10px; border-radius:50%; width:40px; height:40px; padding:0;" onclick="toggleSettings(false)">X</button><h2>Налаштування</h2>
             <div class="setting-row"><span class="setting-label">Музика</span><label class="switch"><input type="checkbox" id="music-toggle" onchange="handleMusicToggle(this.checked)"><span class="slider"></span></label></div>
             <div class="author-info"><p style="font-size: 14px; color: #aaa; margin-bottom: 5px;">АВТОР ГРИ:</p><p style="font-size: 22px; color: var(--bs-white);">Nex spajk</p></div>
-            <button class="reset-btn" onclick="resetGameProgress()">Скинути прогрес</button><p style="font-size: 10px; color: #777; margin-top: 10px;">Всі блінги, геми, спреї та прогрес Ліги буде видалено!</p>
+            <button class="reset-btn" onclick="resetGameProgress()">Скинути прогрес</button>
         </div>
     </div>
 
+    <!-- SPRAY PASS -->
     <div id="spray-pass-screen">
         <div class="pass-tabs"><div class="pass-tab active" id="tab-rew" onclick="switchPassTab('rewards')">Нагороди</div><div class="pass-tab" id="tab-qst" onclick="switchPassTab('quests')">Квести</div></div>
         <div id="rewards-view" style="display:flex; flex-direction:column; flex:1; overflow:hidden; align-items: center;">
-            <div class="season-banner"><img src="Img/player_icon_bp_sandsoftime.png" class="banner-deco banner-deco-left"><img src="Img/spray_bp_dark_sands.png" class="banner-deco banner-deco-right"><button class="back-btn" style="position:absolute; left:10px; top:10px; padding:4px 10px; z-index:10;" onclick="showScreen('game-screen')">←</button><h2 style="color:var(--bs-gold); text-shadow:2px 2px 0 black; position:relative; z-index:1;">ПІСКИ ЧАСУ</h2></div>
+            <div class="season-banner">
+                <svg class="banner-deco banner-deco-left" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="27" y="48" width="10" height="10" rx="2" fill="#78350f" stroke="#000" stroke-width="2.5"/><polygon points="32,6 14,30 22,30 10,48 54,48 42,30 50,30" fill="#22c55e" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><polygon points="32,3 34.8,9 41.5,9.5 36.4,13.8 38,20.2 32,16.8 26,20.2 27.6,13.8 22.5,9.5 29.2,9" fill="#ffcc00" stroke="#000" stroke-width="2"/></svg>
+                <svg class="banner-deco banner-deco-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13" y1="13" x2="51" y2="51"/><line x1="51" y1="13" x2="13" y2="51"/></g><circle cx="32" cy="32" r="6" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/></svg>
+                <button class="back-btn" style="position:absolute; left:10px; top:10px; padding:4px 10px; z-index:10;" onclick="showScreen('game-screen')">←</button>
+                <div class="season-num-badge">6-Й СЕЗОН</div>
+                <h2 style="color:var(--bs-gold); text-shadow:2px 2px 0 black; position:relative; z-index:1;">БРАВЛІДЕЙС</h2>
+            </div>
             <div style="color: white; font-size: 15px; margin-bottom: 10px; text-shadow: 1px 1px 0 black; text-transform: uppercase;">⏳ Кінець сезону: <span id="pass-timer-text" style="color: var(--bs-green);">Обчислення...</span></div>
             <button id="buy-pass-btn" class="buy-pass-plus-btn" onclick="showPassPurchasePopup()">АКТИВУВАТИ ПЛЮС 139 <img src="Img/image1194.png" style="width:16px;"></button>
             <div class="token-progress-container"><div class="token-bar" id="token-bar"></div><div class="token-text" id="token-text">0 / 100</div></div>
@@ -278,8 +599,14 @@
     
     <div id="pass-purchase-overlay">
         <div class="purchase-card-bp">
-            <h2 class="purchase-title-bp">УВІЙТИ В ПЛЮС?</h2><div class="purchase-items-grid"><div class="purchase-item-bp"><img src="Img/spray_bp_dark_sands.png"><span>Спрей</span></div><div class="purchase-item-bp"><img src="Img/player_icon_bp_sandsoftime.png"><span>Іконка</span></div><div class="purchase-item-bp"><img src="Img/image71.png"><span>Starr Drop</span></div></div>
-            <button class="confirm-buy-bp" onclick="confirmPassPurchase()">КУПИТИ ЗА 139 <img src="Img/image1194.png" style="width:18px;"></button><button class="decline-buy-bp" onclick="closePassPurchasePopup()">ВІДХИЛИТИ</button>
+            <h2 class="purchase-title-bp">УВІЙТИ В ПЛЮС?</h2>
+            <div class="purchase-items-grid">
+                <div class="purchase-item-bp"><img src="Img/spray_brawlidays26_7.png"><span>Спрей</span></div>
+                <div class="purchase-item-bp"><img src="Img/player_icon_xmas_panoro.png"><span>Іконка</span></div>
+                <div class="purchase-item-bp"><img src="Img/image71.png"><span>Starr Drop</span></div>
+            </div>
+            <button class="confirm-buy-bp" onclick="confirmPassPurchase()">КУПИТИ ЗА 139 <img src="Img/image1194.png" style="width:18px;"></button>
+            <button class="decline-buy-bp" onclick="closePassPurchasePopup()">ВІДХИЛИТИ</button>
         </div>
     </div>
 
@@ -287,29 +614,28 @@
     <div id="shop-screen">
         <div class="shop-header"><button class="back-btn" onclick="showScreen('game-screen')">←</button><h2 style="text-shadow:2px 2px 0 black; text-transform:uppercase;">МАГАЗИН</h2></div>
         <div class="shop-grid">
-            
-            <!-- АКЦІЯ 20 БОКСІВ -->
+            <div class="offer-banner bundle-offer" id="prev-season-bundle-offer" onclick="buyPrevSeasonBundle()">
+                <div class="discount-badge">-99% 🎄</div>
+                <div class="bundle-imgs"><img src="Img/player_icon_bp_sandsoftime.png"><img src="Img/spray_bp_dark_sands.png"></div>
+                <div class="offer-label" id="prev-bundle-label" style="background: rgba(0,0,0,0.55); color: var(--bs-gold);">КОМПЛЕКТ 5 СЕЗОНУ</div>
+                <div class="offer-subtext">НОВОРІЧНА ЗНИЖКА 99%</div>
+                <div class="offer-btn" id="prev-bundle-btn"><span class="old-price">199</span> 2 <img src="Img/image1194.png"></div>
+            </div>
             <div class="offer-banner mega-drop-offer" id="comp-box-offer" onclick="claimCompensationBoxes()">
                 <img src="Img/trophy_brawlbox.png" style="filter: drop-shadow(0 0 10px #ffcc00);">
                 <div class="offer-label" id="comp-box-label" style="background: rgba(239, 68, 68, 0.85); color: yellow;">20x ТРОФЕЙНИХ</div>
                 <div class="offer-subtext" style="color: yellow;">АКЦІЯ 24 ГОДИНИ</div>
                 <div class="offer-btn" id="comp-box-btn" style="background: #ffcc00; color: black; text-shadow: none;">БЕЗКОШТОВНО</div>
             </div>
-
-            <!-- ЩОДЕННИЙ ПОДАРУНОК -->
             <div class="offer-banner" id="daily-gift-offer" onclick="claimDailyGift()">
                 <img id="daily-gift-img" src="Img/coin.png">
                 <div class="offer-label" id="daily-gift-timer-label">ПОДАРУНОК</div>
                 <div class="offer-subtext" id="daily-gift-name">ОНОВЛЕННЯ...</div>
                 <div class="offer-btn" id="daily-gift-btn">ЗАБРАТИ</div>
             </div>
-            
             <div class="offer-banner" id="free-box-offer" onclick="tryOpenShopBox()">
-                <img src="Img/brawlbox.png">
-                <div class="offer-label" id="box-status-label">БЕЗКОШТОВНО</div>
-                <div class="offer-btn" id="box-status-btn">ОТРИМАТИ</div>
+                <img src="Img/brawlbox.png"><div class="offer-label" id="box-status-label">БЕЗКОШТОВНО</div><div class="offer-btn" id="box-status-btn">ОТРИМАТИ</div>
             </div>
-
             <div class="offer-banner" onclick="buySprayOffer(32, 49)"><img src="Img/spray_crying_star.png"><div class="offer-label">СПРЕЙ CRYING STAR</div><div class="offer-btn">49 <img src="Img/gems_icon.png"></div></div>
             <div class="offer-banner" onclick="buyOffer('blings', 10, 50)"><img src="Img/icon_bling.png"><div class="offer-label">50 БЛІНГІВ</div><div class="offer-btn">10 <img src="Img/image1194.png"></div></div>
             <div class="offer-banner" onclick="buyOffer('coins', 20, 500)"><img src="Img/coin.png"><div class="offer-label">500 МОНЕТ</div><div class="offer-btn">20 <img src="Img/image1194.png"></div></div>
@@ -318,45 +644,46 @@
         </div>
     </div>
 
+    <!-- ВІДКРИТТЯ БОКСІВ -->
     <div id="box-opening-screen">
         <div class="drop-counter-badge" id="box-counter-display">ЗАЛИШИЛОСЬ: 20</div>
         <img src="Img/brawlbox.png" class="big-box-img" id="box-anim" onclick="processBoxReward()">
-        <div id="box-reward-info" style="display:none; text-align:center;">
-            <h3 style="margin-bottom:20px;">ВИ ОТРИМАЛИ:</h3><img id="box-res-img" src="" style="width:90px;">
-            <h2 id="box-res-amt" style="font-size:45px; margin:10px 0;"></h2>
-            <button class="back-btn" onclick="closeBox()">ОК</button>
+        <div id="box-reward-info" class="reward-pop-anim" style="display:none; text-align:center;">
+            <h3 style="margin-bottom:16px;">ВИ ОТРИМАЛИ:</h3><img id="box-res-img" src="" style="width:96px;">
+            <h2 id="box-res-amt" style="font-size:42px; margin:10px 0;"></h2>
+            <button class="back-btn" style="padding:10px 36px; font-size:18px;" onclick="closeBox()">ОК</button>
         </div>
     </div>
 
+    <!-- СПРАВЖНІЙ STARR DROP -->
     <div id="starr-drop-screen">
+        <div class="sunburst-rays"></div>
         <div class="drop-counter-badge" id="drop-counter-display">ЗАЛИШИЛОСЬ: 10</div>
-        <h2 style="margin-bottom:30px; text-shadow: 2px 2px 0 black;">STARR DROP</h2><img src="Img/image71.png" class="starr-drop-obj" id="starr-drop-img" onclick="triggerStarrDrop()">
-        <div id="drop-reward" style="display:none; text-align:center;">
-            <div style="border:4px solid white; padding:20px; border-radius:20px; background:rgba(255,255,255,0.1);" id="drop-border"><img id="drop-res-img" src="" style="width:110px;"></div>
-            <h3 id="drop-res-rarity" style="margin-top:15px; text-transform:uppercase;"></h3><button class="back-btn" style="margin-top:30px;" onclick="handleStarrDropConfirmClick()">ОК</button>
+        <h2 class="rarity-banner-title" id="starr-rarity-title">РІДКІСНИЙ</h2>
+        <img src="Img/image71.png" class="starr-drop-obj" id="starr-drop-img" onclick="tapStarrDrop()">
+        <div class="taps-hint-pill" id="starr-taps-hint">НАТИСНИ: 4</div>
+        <div id="drop-reward" class="reward-pop-anim" style="display:none; text-align:center;">
+            <div style="border:5px solid white; padding:24px; border-radius:24px; background:rgba(0,0,0,0.45);" id="drop-border"><img id="drop-res-img" src="" style="width:115px;"></div>
+            <h2 id="drop-res-amount" style="margin-top:14px; font-size:30px; color:#fff; text-shadow:3px 3px 0 #000;"></h2>
+            <h3 id="drop-res-rarity" style="margin-top:4px; text-transform:uppercase; font-size:18px; text-shadow:2px 2px 0 #000;"></h3>
+            <button class="back-btn" style="margin-top:22px; padding:12px 42px; font-size:20px;" onclick="handleStarrDropConfirmClick()">ОК</button>
         </div>
-        <button class="back-btn" style="position:absolute; bottom:20px;" id="close-starr-btn" onclick="closeStarrDrop()">ЗАКРИТИ</button>
     </div>
 
+    <!-- ВІДКРИТТЯ SPRAY PACK -->
     <div id="spray-pack-screen">
-        <h2 style="margin-bottom:30px; text-shadow: 2px 2px 0 black;">НАБІР СПРЕЇВ</h2><img src="Img/spraypack.png" class="spray-pack-obj" id="spray-pack-img" onclick="triggerSprayPack()">
-        <div id="pack-reward" style="display:none; text-align:center;">
-            <div style="border:4px solid white; padding:20px; border-radius:20px; background:rgba(0,0,0,0.5);" id="pack-border"><img id="pack-res-img" src="" style="width:110px;"></div>
-            <h3 id="pack-res-rarity" style="margin-top:15px; text-transform:uppercase;"></h3><button class="back-btn" style="margin-top:30px;" onclick="closeSprayPack()">ОК</button>
+        <div class="sunburst-rays" id="pack-rays" style="display:none;"></div>
+        <h2 style="margin-bottom:26px; text-shadow: 3px 3px 0 black; z-index:2; font-size:28px;">НАБІР СПРЕЇВ</h2>
+        <img src="Img/spraypack.png" class="spray-pack-obj" id="spray-pack-img" onclick="triggerSprayPack()">
+        <div id="pack-reward" class="reward-pop-anim" style="display:none; text-align:center;">
+            <div style="border:5px solid white; padding:24px; border-radius:24px; background:rgba(0,0,0,0.5);" id="pack-border"><img id="pack-res-img" src="" style="width:115px;"></div>
+            <h2 id="pack-res-amount" style="margin-top:14px; font-size:26px; text-shadow:2px 2px 0 #000;"></h2>
+            <h3 id="pack-res-rarity" style="margin-top:4px; text-transform:uppercase; font-size:18px; text-shadow:2px 2px 0 #000;"></h3>
+            <button class="back-btn" style="margin-top:22px; padding:12px 42px; font-size:20px;" onclick="closeSprayPack()">ОК</button>
         </div>
     </div>
 
     <div id="sprays-screen"><button class="back-btn" onclick="showScreen('game-screen')">Назад</button><div class="sprays-grid" id="sprays-grid"></div></div>
-
-    <div id="league-reward-screen" style="position: fixed; inset: 0; z-index: 6000; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px);">
-        <div id="league-reward-card" style="padding: 40px; border-radius: 20px; text-align: center; border: 5px solid white; background: radial-gradient(circle, #333 0%, #000 100%); box-shadow: 0 0 30px rgba(255,255,255,0.2); transition: 0.3s; transform: scale(0.8); animation: popUp 0.3s forwards;">
-            <h2 id="league-reward-title" style="color: white; margin-bottom: 25px; text-shadow: 3px 3px 0 black; font-size: 32px;">НОВИЙ РАНГ!</h2>
-            <img id="league-reward-img" src="" style="width: 160px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));">
-            <h3 id="league-reward-name" style="margin-top: 25px; color: white; text-transform: uppercase; font-size: 22px; text-shadow: 2px 2px 0 black;"></h3>
-            <button class="play-btn-animated" style="margin-top: 30px; font-size: 20px; padding: 10px 40px;" onclick="document.getElementById('league-reward-screen').style.display='none'">ЗАБРАТИ</button>
-        </div>
-    </div>
-    <style>@keyframes popUp { to { transform: scale(1); } }</style>
 
     <script>
         const spraysData = [
@@ -392,8 +719,21 @@
             { id: 29, img: 'Img/8bit_spray_virus.png', rarity: 'Епічний', color: '#d850ff', locked: true },
             { id: 30, img: 'Img/spray_bp_dark_sands.png', rarity: 'Міфічний', color: '#ff4b4b', locked: true, passExclusive: true },
             { id: 31, img: 'Img/spray_alli.png', rarity: 'Епічний', color: '#d850ff', locked: true },
-            { id: 32, img: 'Img/spray_crying_star.png', rarity: 'Епічний', color: '#d850ff', locked: true }
+            { id: 32, img: 'Img/spray_crying_star.png', rarity: 'Епічний', color: '#d850ff', locked: true },
+            { id: 33, img: 'Img/spray_brawlidays26_7.png', rarity: 'Міфічний', color: '#38bdf8', locked: true, passExclusive: true },
+            { id: 34, img: 'Img/spray_brawlidays26_6.png', rarity: 'Pro Pass', color: '#8b5cf6', locked: true, passExclusive: true },
+            { id: 35, img: 'Img/spray_brawlidays26_3.png', rarity: 'Бравлідейс', color: '#4ade80', locked: true, passExclusive: true }
         ];
+
+        const profileIconsData = [
+            { id: 'claw', img: 'Img/player_icon_clawmachine.png', name: 'Базова', unlockHint: 'За замовчуванням', locked: false },
+            { id: 'xmas_panoro', img: 'Img/player_icon_xmas_panoro.png', name: 'Бравлідейс', unlockHint: 'Spray Pass (1 рівень)', locked: true },
+            { id: 'stu_xmas', img: 'Img/player_icon_stu_xmas.png', name: 'Санта Сту', unlockHint: 'Pro Pass (1 рівень)', locked: true },
+            { id: 'brawlidays2', img: 'Img/profile_icon_brawlidays2.png', name: 'Подарунок', unlockHint: 'Календар (7 день) / Подарунки', locked: true },
+            { id: 'anniversary5', img: 'Img/player_icon_anniversary5.png', name: 'Річниця 5', unlockHint: 'Випадає зі Starr Drop', locked: true },
+            { id: 'sandsoftime', img: 'Img/player_icon_bp_sandsoftime.png', name: 'Піски часу', unlockHint: 'Комплект у магазині', locked: true }
+        ];
+        profileIconsData.forEach(ic => { if (localStorage.getItem(`icon_locked_${ic.id}`) === 'false') ic.locked = false; });
 
         let quests = [
             { id: 1, title: 'Клікер-мастер', goal: 200, current: parseInt(localStorage.getItem('quest_1')) || 0, reward: 300, done: localStorage.getItem('quest_1_done') === 'true' },
@@ -408,26 +748,73 @@
         const freePool = [{ img: 'Img/coin.png', txt: '100 МОНЕТ' }, { img: 'Img/brawlbox.png', txt: 'БОКС' }, { img: 'Img/coin.png', txt: '150 МОНЕТ' }, { img: 'Img/image1194.png', txt: '5 ГЕМІВ' }, { img: 'Img/icon_bling.png', txt: '20 БЛІНГІВ' }];
         const paidPool = [{ img: 'Img/coin.png', txt: '300 МОНЕТ' }, { img: 'Img/image1194.png', txt: '15 ГЕМІВ' }, { img: 'Img/brawlbox.png', txt: 'БОКС' }, { img: 'Img/icon_bling.png', txt: '50 БЛІНГІВ' }, { img: 'Img/image71.png', txt: 'STARR DROP' }];
 
+        const proFreePool = [
+            { img: 'Img/coin.png', txt: '150 МОНЕТ', type: 'coins', amt: 150 },
+            { img: 'Img/icon_bling.png', txt: '25 БЛІНГІВ', type: 'blings', amt: 25 },
+            { img: 'Img/brawlbox.png', txt: 'СКРИНЯ', type: 'box', amt: 1 },
+            { img: 'Img/image1194.png', txt: '5 КРИСТАЛІВ', type: 'gems', amt: 5 },
+            { img: 'Img/image71.png', txt: 'STARR DROP', type: 'starrDrop', amt: 1 }
+        ];
+        const proPaidPool = [
+            { img: 'Img/coin.png', txt: '350 МОНЕТ', type: 'coins', amt: 350 },
+            { img: 'Img/image71.png', txt: 'STARR DROP', type: 'starrDrop', amt: 1 },
+            { img: 'Img/icon_bling.png', txt: '60 БЛІНГІВ', type: 'blings', amt: 60 },
+            { img: 'Img/brawlbox.png', txt: 'СКРИНЯ', type: 'box', amt: 1 },
+            { img: 'Img/image1194.png', txt: '15 КРИСТАЛІВ', type: 'gems', amt: 15 }
+        ];
+
+        const dropRarities = [
+            { name: 'РІДКІСНИЙ', color: '#4ade80', bg: 'radial-gradient(circle, #166534 0%, #052e16 100%)', giftFilter: 'sepia(1) saturate(4.5) hue-rotate(75deg) drop-shadow(0 0 24px #4ade80)', upgradeChance: 0.45 },
+            { name: 'НАДРІДКІСНИЙ', color: '#3b82f6', bg: 'radial-gradient(circle, #1d4ed8 0%, #0f172a 100%)', giftFilter: 'sepia(1) saturate(5) hue-rotate(185deg) drop-shadow(0 0 24px #3b82f6)', upgradeChance: 0.35 },
+            { name: 'ЕПІЧНИЙ', color: '#c084fc', bg: 'radial-gradient(circle, #7e22ce 0%, #2e1065 100%)', giftFilter: 'sepia(1) saturate(4.5) hue-rotate(245deg) drop-shadow(0 0 26px #c084fc)', upgradeChance: 0.25 },
+            { name: 'МІФІЧНИЙ', color: '#ef4444', bg: 'radial-gradient(circle, #b91c1c 0%, #450a0a 100%)', giftFilter: 'sepia(1) saturate(5.5) hue-rotate(320deg) drop-shadow(0 0 28px #ef4444)', upgradeChance: 0.16 },
+            { name: 'ЛЕГЕНДАРНИЙ', color: '#ffcc00', bg: 'radial-gradient(circle, #ca8a04 0%, #422006 100%)', giftFilter: 'sepia(1) saturate(5) hue-rotate(12deg) brightness(1.15) drop-shadow(0 0 32px #ffcc00)', upgradeChance: 0 }
+        ];
+
+        const calendarRewards = [
+            { day: 1, type: 'coins', amt: 150, img: 'Img/coin.png', label: '150 МОНЕТ' },
+            { day: 2, type: 'box', amt: 1, img: 'Img/brawlbox.png', label: 'ЯЩИК' },
+            { day: 3, type: 'gems', amt: 10, img: 'Img/image1194.png', label: '10 КРИСТАЛІВ' },
+            { day: 4, type: 'starrDrop', amt: 1, img: 'Img/image71.png', label: 'STARR DROP' },
+            { day: 5, type: 'coins', amt: 250, img: 'Img/coin.png', label: '250 МОНЕТ' },
+            { day: 6, type: 'box', amt: 1, img: 'Img/brawlbox.png', label: 'ЯЩИК' },
+            { day: 7, type: 'icon', amt: 1, img: 'Img/profile_icon_brawlidays2.png', label: 'ІКОНКА БРАВЛІДЕЙС' },
+            { day: 8, type: 'gems', amt: 15, img: 'Img/image1194.png', label: '15 КРИСТАЛІВ' },
+            { day: 9, type: 'starrDrop', amt: 1, img: 'Img/image71.png', label: 'STARR DROP' },
+            { day: 10, type: 'coins', amt: 400, img: 'Img/coin.png', label: '400 МОНЕТ' },
+            { day: 11, type: 'box', amt: 2, img: 'Img/brawlbox.png', label: '2x ЯЩИКИ' },
+            { day: 12, type: 'gems', amt: 20, img: 'Img/image1194.png', label: '20 КРИСТАЛІВ' },
+            { day: 13, type: 'starrDrop', amt: 2, img: 'Img/image71.png', label: '2x STARR DROP' },
+            { day: 14, type: 'freeSpray', sprayId: 35, img: 'Img/spray_brawlidays26_3.png', label: 'БЕЗКОШТОВНИЙ СПРЕЙ' }
+        ];
+        let calendarClaimedDays = JSON.parse(localStorage.getItem('calendarClaimedDays')) || [];
+
         spraysData.forEach(s => { if (localStorage.getItem(`spray_locked_${s.id}`) === 'false') s.locked = false; });
-        let claimedLeagueRewards = JSON.parse(localStorage.getItem('claimedLeagueRewards')) || [];
+        let claimedLeagueRewards = JSON.parse(localStorage.getItem('claimedLeagueRewardsV2')) || [];
 
-        let remainingDropsQueue = 0;
-        let remainingBoxesQueue = 0;
-        let isOpeningDrop = false; 
-        let isOpeningBox = false;
-
-        // --- ТОЧНЕ ВСТАНОВЛЕННЯ ТАЙМЕРІВ ВІД ПОТОЧНОГО МОМЕНТУ ---
-        if (localStorage.getItem('force_timer_set_exact') !== 'true') {
-            localStorage.setItem('leagueSeasonEnd', (Date.now() + (12 * 24 * 60 * 60 * 1000)).toString()); // Рівно 12 днів
-            localStorage.setItem('passSeasonEnd', (Date.now() + (9 * 24 * 60 * 60 * 1000)).toString()); // Рівно 9 днів
-            localStorage.setItem('force_timer_set_exact', 'true');
-        }
-        // ---------------------------------------------------------
+        let remainingDropsQueue = 0, remainingBoxesQueue = 0;
+        let isOpeningDrop = false, isOpeningBox = false, isOpeningPack = false, isOpeningMegaGift = false;
+        let currentStarrRarityIdx = 0, starrTapsLeft = 4;
+        let currentGiftRarityIdx = 0, giftTapsLeft = 4;
 
         class GameState {
             constructor() {
                 if (GameState.instance) return GameState.instance;
-                this.data = { coins: parseInt(localStorage.getItem('coins')) || 0, gems: parseInt(localStorage.getItem('gems')) || 100, blings: parseInt(localStorage.getItem('blings')) || 50, tokens: parseInt(localStorage.getItem('tokens')) || 0, leaguePoints: parseInt(localStorage.getItem('leaguePoints')) || 0, selectedSpray: localStorage.getItem('selectedSpray') || 'Img/spray.png', passPlusOwned: localStorage.getItem('passPlusOwned') === 'true' };
+                this.data = {
+                    coins: parseInt(localStorage.getItem('coins')) || 0,
+                    gems: parseInt(localStorage.getItem('gems')) || 100,
+                    blings: parseInt(localStorage.getItem('blings')) || 50,
+                    tokens: parseInt(localStorage.getItem('tokens')) || 0,
+                    proTokens: parseInt(localStorage.getItem('proTokens')) || 0,
+                    leaguePoints: parseInt(localStorage.getItem('leaguePoints')) || 0,
+                    megaTreeProgress: parseInt(localStorage.getItem('megaTreeProgress')) || 0,
+                    megaTreeGifts: parseInt(localStorage.getItem('megaTreeGifts')) || 0,
+                    tickets: localStorage.getItem('tickets') !== null ? parseInt(localStorage.getItem('tickets')) : 5,
+                    selectedSpray: localStorage.getItem('selectedSpray') || 'Img/spray.png',
+                    selectedIcon: localStorage.getItem('selectedIcon') || 'Img/player_icon_clawmachine.png',
+                    passPlusOwned: localStorage.getItem('passPlusOwned') === 'true',
+                    proPassOwned: localStorage.getItem('proPassOwned') === 'true'
+                };
                 this.listeners = []; GameState.instance = this;
             }
             subscribe(l) { this.listeners.push(l); }
@@ -436,159 +823,620 @@
             set(k, v) { this.data[k] = v; if (typeof v === 'boolean') localStorage.setItem(k, v.toString()); else localStorage.setItem(k, v); this.notify(); }
             add(k, a) { this.set(k, this.get(k) + a); }
         }
-        
         const state = new GameState();
 
         state.subscribe((data) => {
-            document.getElementById('coins-val').textContent = data.coins; document.getElementById('gems-val').textContent = data.gems; document.getElementById('blings-val').textContent = data.blings; document.getElementById('active-spray-img').src = data.selectedSpray;
+            document.getElementById('coins-val').textContent = data.coins;
+            document.getElementById('gems-val').textContent = data.gems;
+            document.getElementById('blings-val').textContent = data.blings;
+            document.getElementById('active-spray-img').src = data.selectedSpray;
+            document.getElementById('active-profile-icon').src = data.selectedIcon;
+            
             let lvl = Math.floor(data.tokens / 100) + 1; let prog = data.tokens % 100;
-            document.getElementById('token-bar').style.width = prog + "%"; document.getElementById('token-text').textContent = `${prog} / 100 (Рівень ${lvl})`;
-            const buyBtn = document.getElementById('buy-pass-btn'); if(data.passPlusOwned) { buyBtn.innerHTML = "АКТИВОВАНО ✅"; buyBtn.style.opacity = "0.7"; buyBtn.disabled = true; }
+            document.getElementById('token-bar').style.width = prog + "%";
+            document.getElementById('token-text').textContent = `${prog} / 100 (Рівень ${lvl})`;
+            
+            let proLvl = Math.min(80, Math.floor(data.proTokens / 100) + 1);
+            let proProg = proLvl >= 80 ? 100 : (data.proTokens % 100);
+            document.getElementById('pro-token-bar').style.width = proProg + "%";
+            document.getElementById('pro-token-text').innerHTML = `<img src="Img/icon_ranked_point.png" style="width:16px; height:16px;"> ${proProg} / 100 (Рівень ${proLvl} / 80)`;
+            document.getElementById('league-pro-tokens-badge').textContent = `(${data.proTokens})`;
+
+            const buyBtn = document.getElementById('buy-pass-btn');
+            if(data.passPlusOwned) { buyBtn.innerHTML = "АКТИВОВАНО ✅"; buyBtn.style.opacity = "0.7"; buyBtn.disabled = true; }
+            const buyProBtn = document.getElementById('buy-pro-pass-btn');
+            if (data.proPassOwned) { buyProBtn.innerHTML = "PRO PASS АКТИВОВАНО ✅"; buyProBtn.style.opacity = "0.7"; buyProBtn.disabled = true; }
+
+            document.getElementById('tickets-val').textContent = data.tickets;
+            document.getElementById('megatree-progress-fill').style.width = Math.min(100, data.megaTreeProgress) + "%";
+            document.getElementById('megatree-progress-text').textContent = `${data.megaTreeProgress} / 100 ОЧОК`;
+            document.getElementById('megatree-gifts-count').textContent = data.megaTreeGifts;
+            document.getElementById('megatree-open-btn').disabled = data.megaTreeGifts <= 0;
         });
 
-        function updateUI() { state.notify(); checkShopTimer(); checkCompensationStatus(); checkAndGenerateDailyGift(); }
+        function updateUI() { state.notify(); checkShopTimer(); checkCompensationStatus(); checkPrevBundleStatus(); checkAndGenerateDailyGift(); }
 
-        class RewardFactory {
-            static generateLoot(type) {
-                switch(type) {
-                    case 'box':
-                        const boxRewards = [
-                            {n:'coins', i:'Img/coin.png', min:40, max:150},
-                            {n:'gems', i:'Img/image1194.png', min:2, max:10},
-                            {n:'blings', i:'Img/icon_bling.png', min:10, max:30}
-                        ];
-                        const r = boxRewards[Math.floor(Math.random()*boxRewards.length)];
-                        return { type: r.n, img: r.i, amount: Math.floor(Math.random()*(r.max-r.min+1))+r.min, isSpray: false };
-                    
-                    case 'starrDrop':
-                        const isResource = Math.random() < 0.60;
-                        const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive);
-                        if (!isResource && lockedPool.length > 0) {
-                            return { type: 'spray', obj: lockedPool[Math.floor(Math.random() * lockedPool.length)], isSpray: true };
-                        } else {
-                            const resChance = Math.random();
-                            if (resChance < 0.6) return { type: 'coins', amount: Math.floor(Math.random() * 150) + 50, isSpray: false, fallbackRarity: 'Монети', fallbackColor: '#ffcc00', fallbackImg: 'Img/coin.png' };
-                            else if (resChance < 0.9) return { type: 'blings', amount: Math.floor(Math.random() * 30) + 10, isSpray: false, fallbackRarity: 'Блінги', fallbackColor: '#ffcc00', fallbackImg: 'Img/icon_bling.png' };
-                            else return { type: 'gems', amount: Math.floor(Math.random() * 5) + 1, isSpray: false, fallbackRarity: 'Геми', fallbackColor: '#4ade80', fallbackImg: 'Img/image1194.png' };
-                        }
-                    
-                    case 'sprayPack':
-                        let lockedPack = spraysData.filter(s => s.locked && s.packExclusive);
-                        if(lockedPack.length > 0) return { type: 'spray', obj: lockedPack[Math.floor(Math.random() * lockedPack.length)], isSpray: true };
-                        return { type: 'blings', amount: 50, isSpray: false, fallbackRarity: 'Компенсація', fallbackColor: '#ffcc00', fallbackImg: 'Img/icon_bling.png' };
+        function triggerFlash() {
+            const flash = document.getElementById('screen-flash');
+            flash.style.display = 'block'; flash.style.opacity = '1';
+            setTimeout(() => { flash.style.opacity = '0'; setTimeout(() => flash.style.display = 'none', 240); }, 80);
+        }
+
+        function unlockProfileIcon(iconId) {
+            const ic = profileIconsData.find(x => x.id === iconId);
+            if (ic && ic.locked) { ic.locked = false; localStorage.setItem(`icon_locked_${ic.id}`, 'false'); }
+        }
+
+        function renderProfileIcons() {
+            const grid = document.getElementById('icons-grid'); if (!grid) return;
+            grid.innerHTML = ''; const currentIcon = state.get('selectedIcon');
+            profileIconsData.forEach(ic => {
+                const card = document.createElement('div');
+                card.className = `icon-card ${ic.locked ? 'locked-icon' : ''} ${ic.img === currentIcon ? 'selected-icon' : ''}`;
+                card.innerHTML = `${ic.locked ? '<div class="icon-lock-badge">🔒</div>' : ''}<img src="${ic.img}"><div style="font-size:13px; text-transform:uppercase; text-shadow:1px 1px 0 #000;">${ic.name}</div><div class="icon-hint">${ic.locked ? ic.unlockHint : (ic.img === currentIcon ? '✅ ВИБРАНО' : 'НАТИСНИ ЩОБ ОБРАТИ')}</div>`;
+                card.onclick = () => { if (!ic.locked) { state.set('selectedIcon', ic.img); renderProfileIcons(); } };
+                grid.appendChild(card);
+            });
+        }
+
+        // --- МІНІ-ГРА МЕГАЯЛИНКИ: ЗБІР РЕСУРСІВ ---
+        let catchRunning = false, catchRaf = null, catchTimerInt = null, catchTimeLeft = 25, catchScore = 0;
+        let catchPlayerX = 150, catchMoveDir = 0, catchItems = [];
+        const catchSpriteImg = new Image();
+        const catchAssetImgs = { coin: new Image(), bling: new Image(), gem: new Image(), gift: new Image() };
+        catchAssetImgs.coin.src = 'Img/coin.png';
+        catchAssetImgs.bling.src = 'Img/icon_bling.png';
+        catchAssetImgs.gem.src = 'Img/image1194.png';
+        catchAssetImgs.gift.src = 'Img/giftstarr.png';
+
+        function startCatchMinigame() {
+            if (state.get('tickets') <= 0) { alert("Немає білетів! Отримуйте білети щодня або за перемоги."); return; }
+            state.add('tickets', -1);
+            showScreen('catch-game-screen');
+            const canvas = document.getElementById('catch-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = canvas.clientHeight || (window.innerHeight - 130);
+
+            catchSpriteImg.src = state.get('selectedSpray');
+            catchPlayerX = canvas.width / 2;
+            catchMoveDir = 0; catchItems = []; catchScore = 0; catchTimeLeft = 25; catchRunning = true;
+            document.getElementById('catch-timer').textContent = catchTimeLeft;
+            document.getElementById('catch-score').textContent = 0;
+
+            clearInterval(catchTimerInt);
+            catchTimerInt = setInterval(() => {
+                catchTimeLeft--;
+                document.getElementById('catch-timer').textContent = catchTimeLeft;
+                if (catchTimeLeft <= 0) endCatchMinigame(false);
+            }, 1000);
+
+            let lastSpawn = 0;
+            function loop(ts) {
+                if (!catchRunning) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                catchPlayerX += catchMoveDir * 7;
+                catchPlayerX = Math.max(35, Math.min(canvas.width - 35, catchPlayerX));
+
+                if (ts - lastSpawn > 520) {
+                    lastSpawn = ts;
+                    const r = Math.random();
+                    const type = r < 0.45 ? 'coin' : (r < 0.72 ? 'bling' : (r < 0.9 ? 'gift' : 'gem'));
+                    catchItems.push({ x: 30 + Math.random() * (canvas.width - 60), y: -30, speed: 3.2 + Math.random() * 2.5, type });
                 }
+
+                const pY = canvas.height - 52;
+                ctx.drawImage(catchSpriteImg, catchPlayerX - 34, pY - 34, 68, 68);
+
+                for (let i = catchItems.length - 1; i >= 0; i--) {
+                    const it = catchItems[i];
+                    it.y += it.speed;
+                    ctx.drawImage(catchAssetImgs[it.type], it.x - 20, it.y - 20, 40, 40);
+
+                    if (Math.hypot(it.x - catchPlayerX, it.y - pY) < 46) {
+                        if (it.type === 'coin') { state.add('coins', 15); catchScore += 10; }
+                        else if (it.type === 'bling') { state.add('blings', 4); catchScore += 15; }
+                        else if (it.type === 'gem') { state.add('gems', 1); catchScore += 25; }
+                        else if (it.type === 'gift') { catchScore += 30; }
+                        document.getElementById('catch-score').textContent = catchScore;
+                        catchItems.splice(i, 1);
+                    } else if (it.y > canvas.height + 30) {
+                        catchItems.splice(i, 1);
+                    }
+                }
+                catchRaf = requestAnimationFrame(loop);
+            }
+            catchRaf = requestAnimationFrame(loop);
+        }
+
+        function endCatchMinigame(aborted) {
+            catchRunning = false; clearInterval(catchTimerInt); cancelAnimationFrame(catchRaf);
+            if (!aborted && catchScore > 0) {
+                let totalProg = state.get('megaTreeProgress') + catchScore;
+                let earnedGifts = Math.floor(totalProg / 100);
+                state.set('megaTreeProgress', totalProg % 100);
+                if (earnedGifts > 0) state.add('megaTreeGifts', earnedGifts);
+                alert(`🎄 Збір завершено! Очки ялинки: +${catchScore}` + (earnedGifts > 0 ? ` | Нових подарунків: +${earnedGifts}!` : ''));
+            }
+            showScreen('mega-tree-screen');
+        }
+
+        const leftBtn = document.getElementById('catch-left-btn');
+        const rightBtn = document.getElementById('catch-right-btn');
+        ['mousedown', 'touchstart'].forEach(ev => {
+            leftBtn.addEventListener(ev, e => { e.preventDefault(); catchMoveDir = -1; });
+            rightBtn.addEventListener(ev, e => { e.preventDefault(); catchMoveDir = 1; });
+        });
+        ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => {
+            leftBtn.addEventListener(ev, () => { if (catchMoveDir === -1) catchMoveDir = 0; });
+            rightBtn.addEventListener(ev, () => { if (catchMoveDir === 1) catchMoveDir = 0; });
+        });
+        document.getElementById('catch-canvas').addEventListener('touchmove', e => {
+            if (!catchRunning) return;
+            const rect = e.target.getBoundingClientRect();
+            catchPlayerX = e.touches[0].clientX - rect.left;
+        }, { passive: true });
+
+        // --- ВІДКРИТТЯ ПОДАРУНКІВ МЕГАЯЛИНКИ ---
+        function openMegaTreeGifts() {
+            if (state.get('megaTreeGifts') <= 0) return;
+            document.getElementById('gift-opening-screen').style.display = 'flex';
+            resetMegaGiftVisual();
+        }
+        function resetMegaGiftVisual() {
+            currentGiftRarityIdx = 0; giftTapsLeft = 4; isOpeningMegaGift = false;
+            updateMegaGiftVisual();
+            const count = state.get('megaTreeGifts');
+            const badge = document.getElementById('gift-counter-display');
+            badge.style.display = count > 1 ? 'block' : 'none';
+            badge.textContent = `ЗАЛИШИЛОСЬ: ${count}`;
+            document.getElementById('gift-starr-img').style.display = 'block';
+            document.getElementById('gift-taps-hint').style.display = 'block';
+            document.getElementById('gift-rarity-title').style.display = 'block';
+            document.getElementById('gift-reward').style.display = 'none';
+        }
+        function updateMegaGiftVisual() {
+            const r = dropRarities[currentGiftRarityIdx];
+            document.getElementById('gift-opening-screen').style.background = r.bg;
+            const title = document.getElementById('gift-rarity-title');
+            title.textContent = r.name; title.style.color = r.color;
+            document.getElementById('gift-starr-img').style.filter = r.giftFilter;
+            document.getElementById('gift-taps-hint').textContent = giftTapsLeft > 0 ? `НАТИСНИ: ${giftTapsLeft}` : 'ВІДКРИТИ!';
+        }
+        function tapMegaGift() {
+            if (isOpeningMegaGift) return;
+            const img = document.getElementById('gift-starr-img');
+            if (giftTapsLeft > 0) {
+                giftTapsLeft--;
+                let upgraded = false;
+                if (currentGiftRarityIdx < dropRarities.length - 1 && Math.random() < dropRarities[currentGiftRarityIdx].upgradeChance) {
+                    currentGiftRarityIdx++; upgraded = true;
+                }
+                img.classList.remove('tap-hit-anim', 'upgrade-pop-anim'); void img.offsetWidth;
+                img.classList.add(upgraded ? 'upgrade-pop-anim' : 'tap-hit-anim');
+                updateMegaGiftVisual();
+            } else {
+                isOpeningMegaGift = true; state.add('megaTreeGifts', -1); triggerFlash();
+                setTimeout(() => {
+                    const r = dropRarities[currentGiftRarityIdx];
+                    const brawlIcon = profileIconsData.find(x => x.id === 'brawlidays2');
+                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive);
+                    let resImg, resAmt, resRarity = r.name, resColor = r.color;
+
+                    if (brawlIcon && brawlIcon.locked && currentGiftRarityIdx >= 2 && Math.random() < 0.28) {
+                        unlockProfileIcon('brawlidays2');
+                        resImg = brawlIcon.img; resAmt = 'ІКОНКА БРАВЛІДЕЙС!'; resRarity = 'ЕКСКЛЮЗИВ'; resColor = '#ffcc00';
+                    } else if (currentGiftRarityIdx >= 3 && Math.random() < 0.55 && lockedPool.length > 0) {
+                        const win = lockedPool[Math.floor(Math.random() * lockedPool.length)];
+                        win.locked = false; localStorage.setItem(`spray_locked_${win.id}`, 'false');
+                        resImg = win.img; resAmt = 'НОВИЙ СПРЕЙ!'; resRarity = win.rarity; resColor = win.color;
+                    } else if (currentGiftRarityIdx === 4) { state.add('gems', 20); resImg = 'Img/image1194.png'; resAmt = '+20 КРИСТАЛІВ'; }
+                    else if (currentGiftRarityIdx === 3) { state.add('blings', 120); resImg = 'Img/icon_bling.png'; resAmt = '+120 БЛІНГІВ'; }
+                    else if (currentGiftRarityIdx === 2) { state.add('gems', 6); resImg = 'Img/image1194.png'; resAmt = '+6 КРИСТАЛІВ'; }
+                    else if (currentGiftRarityIdx === 1) { state.add('blings', 35); resImg = 'Img/icon_bling.png'; resAmt = '+35 БЛІНГІВ'; }
+                    else { state.add('coins', 100); resImg = 'Img/coin.png'; resAmt = '+100 МОНЕТ'; }
+
+                    document.getElementById('gift-starr-img').style.display = 'none';
+                    document.getElementById('gift-taps-hint').style.display = 'none';
+                    document.getElementById('gift-res-img').src = resImg;
+                    document.getElementById('gift-res-amount').textContent = resAmt;
+                    document.getElementById('gift-res-rarity').textContent = resRarity;
+                    document.getElementById('gift-res-rarity').style.color = resColor;
+                    document.getElementById('gift-border').style.borderColor = resColor;
+                    document.getElementById('gift-reward').style.display = 'block';
+                }, 90);
+            }
+        }
+        function nextMegaGift() {
+            if (state.get('megaTreeGifts') > 0) resetMegaGiftVisual();
+            else { isOpeningMegaGift = false; document.getElementById('gift-opening-screen').style.display = 'none'; document.getElementById('gift-counter-display').style.display = 'none'; }
+        }
+
+        // --- СПРАВЖНІ STARR DROPS ---
+        function openStarrDrop(count = 1) {
+            remainingDropsQueue = count;
+            const badge = document.getElementById('drop-counter-display');
+            badge.style.display = remainingDropsQueue > 1 ? 'block' : 'none';
+            badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingDropsQueue}`;
+            document.getElementById('starr-drop-screen').style.display = 'flex';
+            resetStarrDropVisual();
+        }
+        function resetStarrDropVisual() {
+            currentStarrRarityIdx = 0; starrTapsLeft = 4; isOpeningDrop = false;
+            updateStarrDropVisual();
+            document.getElementById('starr-drop-img').style.display = 'block';
+            document.getElementById('starr-taps-hint').style.display = 'block';
+            document.getElementById('starr-rarity-title').style.display = 'block';
+            document.getElementById('drop-reward').style.display = 'none';
+        }
+        function updateStarrDropVisual() {
+            const r = dropRarities[currentStarrRarityIdx];
+            document.getElementById('starr-drop-screen').style.background = r.bg;
+            const title = document.getElementById('starr-rarity-title');
+            title.textContent = r.name; title.style.color = r.color;
+            document.getElementById('starr-drop-img').style.filter = `drop-shadow(0 0 28px ${r.color})`;
+            document.getElementById('starr-taps-hint').textContent = starrTapsLeft > 0 ? `НАТИСНИ: ${starrTapsLeft}` : 'ВІДКРИТИ!';
+        }
+        function tapStarrDrop() {
+            if (isOpeningDrop) return;
+            const img = document.getElementById('starr-drop-img');
+            if (starrTapsLeft > 0) {
+                starrTapsLeft--;
+                let upgraded = false;
+                if (currentStarrRarityIdx < dropRarities.length - 1 && Math.random() < dropRarities[currentStarrRarityIdx].upgradeChance) {
+                    currentStarrRarityIdx++; upgraded = true;
+                }
+                img.classList.remove('tap-hit-anim', 'upgrade-pop-anim'); void img.offsetWidth;
+                img.classList.add(upgraded ? 'upgrade-pop-anim' : 'tap-hit-anim');
+                updateStarrDropVisual();
+            } else {
+                isOpeningDrop = true; updateQuest(3); triggerFlash();
+                setTimeout(() => {
+                    const r = dropRarities[currentStarrRarityIdx];
+                    const annivIcon = profileIconsData.find(x => x.id === 'anniversary5');
+                    const lockedPool = spraysData.filter(s => s.locked && !s.isLeague && !s.packExclusive && !s.passExclusive);
+                    let resImg, resAmt, resRarity = r.name, resColor = r.color;
+
+                    if (annivIcon && annivIcon.locked && currentStarrRarityIdx >= 2 && Math.random() < 0.2) {
+                        unlockProfileIcon('anniversary5');
+                        resImg = annivIcon.img; resAmt = 'ІКОНКА РІЧНИЦЯ 5!'; resRarity = 'ІКОНКА'; resColor = '#ffcc00';
+                    } else if (currentStarrRarityIdx >= 2 && Math.random() < 0.5 && lockedPool.length > 0) {
+                        const win = lockedPool[Math.floor(Math.random() * lockedPool.length)];
+                        win.locked = false; localStorage.setItem(`spray_locked_${win.id}`, 'false');
+                        resImg = win.img; resAmt = 'НОВИЙ СПРЕЙ!'; resRarity = win.rarity; resColor = win.color;
+                    } else if (currentStarrRarityIdx === 4) { state.add('gems', 25); resImg = 'Img/image1194.png'; resAmt = '+25 ГЕМІВ'; }
+                    else if (currentStarrRarityIdx === 3) { state.add('blings', 150); resImg = 'Img/icon_bling.png'; resAmt = '+150 БЛІНГІВ'; }
+                    else if (currentStarrRarityIdx === 2) { state.add('gems', 5); resImg = 'Img/image1194.png'; resAmt = '+5 ГЕМІВ'; }
+                    else if (currentStarrRarityIdx === 1) { state.add('blings', 35); resImg = 'Img/icon_bling.png'; resAmt = '+35 БЛІНГІВ'; }
+                    else { state.add('coins', 80); resImg = 'Img/coin.png'; resAmt = '+80 МОНЕТ'; }
+
+                    document.getElementById('starr-drop-img').style.display = 'none';
+                    document.getElementById('starr-taps-hint').style.display = 'none';
+                    document.getElementById('drop-res-img').src = resImg;
+                    document.getElementById('drop-res-amount').textContent = resAmt;
+                    document.getElementById('drop-res-rarity').textContent = resRarity;
+                    document.getElementById('drop-res-rarity').style.color = resColor;
+                    document.getElementById('drop-border').style.borderColor = resColor;
+                    document.getElementById('drop-reward').style.display = 'block';
+                }, 90);
+            }
+        }
+        function handleStarrDropConfirmClick() {
+            if (remainingDropsQueue > 1) {
+                remainingDropsQueue--;
+                document.getElementById('drop-counter-display').textContent = `ЗАЛИШИЛОСЬ: ${remainingDropsQueue}`;
+                resetStarrDropVisual();
+            } else {
+                remainingDropsQueue = 0; isOpeningDrop = false;
+                document.getElementById('starr-drop-screen').style.display = 'none';
+                document.getElementById('drop-counter-display').style.display = 'none';
             }
         }
 
+        // --- РАНГОВИЙ БІЙ: 3 В РЯД ПРОТИ БОТА ---
+        const m3Types = ['Img/coin.png', 'Img/image1194.png', 'Img/icon_bling.png', 'Img/spray.png', 'Img/image71.png'];
+        let m3Grid = [], m3Selected = null, m3Busy = false, playerHP = 100, botHP = 100;
+
+        function startMatch3Battle() {
+            showScreen('minigame-screen');
+            playerHP = 100; botHP = 100; m3Selected = null; m3Busy = false;
+            updateBattleHP();
+            document.getElementById('battle-turn-status').textContent = 'ТВІЙ ХІД! ЗБЕРИ 3 В РЯД';
+            m3Grid = [];
+            for (let i = 0; i < 36; i++) m3Grid.push(Math.floor(Math.random() * m3Types.length));
+            while (findM3Matches().length > 0) {
+                findM3Matches().forEach(idx => m3Grid[idx] = Math.floor(Math.random() * m3Types.length));
+            }
+            renderMatch3Board();
+        }
+        function updateBattleHP() {
+            document.getElementById('player-hp-val').textContent = Math.max(0, playerHP);
+            document.getElementById('bot-hp-val').textContent = Math.max(0, botHP);
+            document.getElementById('player-hp-bar').style.width = Math.max(0, playerHP) + '%';
+            document.getElementById('bot-hp-bar').style.width = Math.max(0, botHP) + '%';
+        }
+        function renderMatch3Board() {
+            const board = document.getElementById('match3-board'); board.innerHTML = '';
+            m3Grid.forEach((t, idx) => {
+                const cell = document.createElement('div');
+                cell.className = 'm3-cell' + (m3Selected === idx ? ' selected' : '');
+                cell.innerHTML = `<img src="${m3Types[t]}">`;
+                cell.onclick = () => onM3CellClick(idx);
+                board.appendChild(cell);
+            });
+        }
+        function onM3CellClick(idx) {
+            if (m3Busy) return;
+            if (m3Selected === null) { m3Selected = idx; renderMatch3Board(); return; }
+            if (m3Selected === idx) { m3Selected = null; renderMatch3Board(); return; }
+            const r1 = Math.floor(m3Selected / 6), c1 = m3Selected % 6;
+            const r2 = Math.floor(idx / 6), c2 = idx % 6;
+            if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) { m3Selected = idx; renderMatch3Board(); return; }
+
+            [m3Grid[m3Selected], m3Grid[idx]] = [m3Grid[idx], m3Grid[m3Selected]];
+            const matches = findM3Matches();
+            if (matches.length === 0) {
+                [m3Grid[m3Selected], m3Grid[idx]] = [m3Grid[idx], m3Grid[m3Selected]];
+                m3Selected = null; renderMatch3Board();
+                return;
+            }
+            m3Selected = null; m3Busy = true;
+            resolveM3PlayerTurn(matches);
+        }
+        function findM3Matches() {
+            const matched = new Set();
+            for (let r = 0; r < 6; r++) {
+                for (let c = 0; c < 4; c++) {
+                    const i = r * 6 + c;
+                    if (m3Grid[i] === m3Grid[i + 1] && m3Grid[i] === m3Grid[i + 2]) { matched.add(i); matched.add(i + 1); matched.add(i + 2); }
+                }
+            }
+            for (let c = 0; c < 6; c++) {
+                for (let r = 0; r < 4; r++) {
+                    const i = r * 6 + c;
+                    if (m3Grid[i] === m3Grid[i + 6] && m3Grid[i] === m3Grid[i + 12]) { matched.add(i); matched.add(i + 6); matched.add(i + 12); }
+                }
+            }
+            return Array.from(matched);
+        }
+        function resolveM3PlayerTurn(matches) {
+            const dmg = matches.length * 7;
+            botHP -= dmg;
+            matches.forEach(i => m3Grid[i] = Math.floor(Math.random() * m3Types.length));
+            updateBattleHP(); renderMatch3Board();
+            document.getElementById('battle-turn-status').textContent = `АТАКА! -${dmg} HP БОТУ!`;
+
+            if (botHP <= 0) { setTimeout(() => endMatch3Battle(true), 450); return; }
+
+            setTimeout(() => {
+                const botDmg = 10 + Math.floor(Math.random() * 11);
+                playerHP -= botDmg;
+                updateBattleHP();
+                document.getElementById('battle-turn-status').textContent = `БОТ АТАКУЄ! -${botDmg} HP`;
+                if (playerHP <= 0) { setTimeout(() => endMatch3Battle(false), 450); return; }
+                setTimeout(() => {
+                    document.getElementById('battle-turn-status').textContent = 'ТВІЙ ХІД! ЗБЕРИ 3 В РЯД';
+                    m3Busy = false;
+                }, 500);
+            }, 550);
+        }
+        function endMatch3Battle(isWin) {
+            m3Busy = false;
+            let pts = state.get('leaguePoints'); let currentRankIndex = 0;
+            for (let i = 0; i < leagueRanks.length; i++) { if (pts >= leagueRanks[i].minPts) currentRankIndex = i; }
+            let rank = leagueRanks[currentRankIndex];
+            if (isWin) {
+                state.add('leaguePoints', 25); state.add('proTokens', 50); state.add('tickets', 1);
+                alert("🏆 ПЕРЕМОГА! +25 ОЧОК ЛІГИ, +50 ТОКЕНІВ PRO PASS та +1 БІЛЕТ!");
+            } else {
+                const newPts = Math.max(0, pts - rank.penalty);
+                state.set('leaguePoints', newPts);
+                alert(`💀 ПОРАЗКА! Штраф рангу: -${rank.penalty} очок.`);
+            }
+            updateLeagueUI(); showScreen('league-screen');
+        }
+
+        // --- РАНГИ ЛІГИ ---
         const leagueRanks = [
-            { name: "БРОНЗА", minPts: 0, maxPts: 100, penalty: 0, img: 'Img/bronze.png', rewardId: 12 },
-            { name: "СРІБЛО", minPts: 100, maxPts: 300, penalty: 10, img: 'Img/spray_silveleague.png', rewardId: 13 },
-            { name: "ДІАМАНТ", minPts: 300, maxPts: 600, penalty: 15, img: 'Img/spraydaimant_league.png', rewardId: 14 },
-            { name: "МАЙСТЕР", minPts: 600, maxPts: 1000, penalty: 20, img: 'Img/spray_propass_62_3.png', rewardId: 28 },
-            { name: "ЛЕГЕНДА", minPts: 1000, maxPts: 1500, penalty: 25, img: 'Img/image71.png', isStarrDrop: true } 
+            { name: "БРОНЗА", minPts: 0, maxPts: 100, penalty: 0, img: 'Img/icon_rank_sticker_bronze.png', proTokenReward: 100 },
+            { name: "СРІБЛО", minPts: 100, maxPts: 250, penalty: 5, img: 'Img/icon_rank_sticker_silver.png', proTokenReward: 150 },
+            { name: "ЗОЛОТО", minPts: 250, maxPts: 450, penalty: 10, img: 'Img/icon_rank_sticker_gold.png', proTokenReward: 200 },
+            { name: "ДІАМАНТ", minPts: 450, maxPts: 700, penalty: 12, img: 'Img/icon_rank_sticker_diamond.png', proTokenReward: 250 },
+            { name: "МІФІК", minPts: 700, maxPts: 1000, penalty: 15, img: 'Img/icon_rank_sticker_mythic.png', proTokenReward: 300 },
+            { name: "ЛЕГЕНДАРНИЙ", minPts: 1000, maxPts: 1400, penalty: 18, img: 'Img/icon_rank_sticker_legendary.png', proTokenReward: 400 },
+            { name: "МАЙСТЕР", minPts: 1400, maxPts: 1900, penalty: 20, img: 'Img/icon_rank_sticker_masters.png', proTokenReward: 500 },
+            { name: "ПРО", minPts: 1900, maxPts: 2500, penalty: 25, img: 'Img/icon_rank_sticker_pro.png', proTokenReward: 750 }
         ];
-
-        let minigameTimer; let minigameTimeLeft = 60; let targetsFound = 0; let targetSprayObj = null;
-
-        function toggleSettings(show) { document.getElementById('settings-overlay').style.display = show ? 'flex' : 'none'; }
-        function resetGameProgress() { if (confirm("Скинути все?")) { localStorage.clear(); location.reload(); } }
 
         function updateLeagueUI() {
             let pts = state.get('leaguePoints'); let currentRankIndex = 0;
             for (let i = 0; i < leagueRanks.length; i++) { if (pts >= leagueRanks[i].minPts) currentRankIndex = i; }
-            if (pts > leagueRanks[leagueRanks.length-1].maxPts) { pts = leagueRanks[leagueRanks.length-1].maxPts; state.set('leaguePoints', pts); }
-            
+            if (pts > leagueRanks[leagueRanks.length - 1].maxPts) { pts = leagueRanks[leagueRanks.length - 1].maxPts; state.set('leaguePoints', pts); }
             let rank = leagueRanks[currentRankIndex]; let min = rank.minPts; let max = rank.maxPts;
             let progressPercent = max > min ? ((pts - min) / (max - min)) * 100 : 100;
 
-            document.getElementById('league-rank-name').textContent = rank.name; document.getElementById('league-pts-text').textContent = pts + " / " + max;
-            document.getElementById('league-progress-fill').style.width = progressPercent + "%"; document.getElementById('league-progress-text').textContent = Math.floor(progressPercent) + "%";
+            document.getElementById('league-rank-name').textContent = rank.name;
+            document.getElementById('league-pts-text').textContent = pts + " / " + max;
+            document.getElementById('league-progress-fill').style.width = progressPercent + "%";
+            document.getElementById('league-progress-text').textContent = Math.floor(progressPercent) + "%";
 
             const track = document.getElementById('league-track'); track.innerHTML = '';
             leagueRanks.forEach((r, idx) => {
                 let isUnlocked = pts >= r.minPts; let isClaimed = claimedLeagueRewards.includes(idx);
                 let node = document.createElement('div'); node.className = `league-node ${idx === currentRankIndex ? 'active-rank' : ''}`;
                 if (!isUnlocked) node.style.opacity = '0.5';
-                
                 let canClaim = isUnlocked && !isClaimed;
-                if (canClaim) { node.style.cursor = 'pointer'; node.style.borderColor = 'var(--bs-green)'; node.style.boxShadow = '0 0 15px rgba(74, 222, 128, 0.5)'; node.onclick = () => claimTrackReward(idx); }
-
-                node.innerHTML = `<img src="${r.img}" style="${!isUnlocked ? 'filter:grayscale(1);' : ''}"><h3>${r.name}</h3>${isClaimed ? '<div style="color:var(--bs-green); font-size:12px; margin-top:5px; font-weight:bold;">✅ ЗАБРАНО</div>' : (canClaim ? '<div style="color:var(--bs-green); font-size:14px; margin-top:5px; font-weight:bold; animation: pulseGreen 1.5s infinite;">🎁 ЗАБРАТИ</div>' : '')}`;
+                if (canClaim) { node.style.cursor = 'pointer'; node.style.borderColor = 'var(--bs-green)'; node.onclick = () => claimTrackReward(idx); }
+                node.innerHTML = `<img src="${r.img}" class="rank-logo" style="${!isUnlocked ? 'filter:grayscale(1);' : ''}"><h3>${r.name}</h3><div class="rank-pts-req">${r.minPts} очок</div><div class="rank-token-reward"><img src="Img/icon_ranked_point.png"> +${r.proTokenReward}</div>${isClaimed ? '<div style="color:var(--bs-green); font-size:11px; margin-top:5px;">✅ ЗАБРАНО</div>' : (canClaim ? '<div style="color:var(--bs-green); font-size:12px; margin-top:5px;">🎁 ЗАБРАТИ</div>' : '')}`;
                 track.appendChild(node);
             });
         }
-        
         window.claimTrackReward = function(index) {
-            let r = leagueRanks[index]; claimedLeagueRewards.push(index); localStorage.setItem('claimedLeagueRewards', JSON.stringify(claimedLeagueRewards));
-            if (r.isStarrDrop) openStarrDrop(1);
-            else if (r.rewardId) { let s = spraysData.find(x => x.id === r.rewardId); if (s) { s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); showLeagueRewardScene(index, r.name, r.img); } }
+            let r = leagueRanks[index]; claimedLeagueRewards.push(index); localStorage.setItem('claimedLeagueRewardsV2', JSON.stringify(claimedLeagueRewards));
+            state.add('proTokens', r.proTokenReward); alert(`🏆 Ранг ${r.name}! Отримано +${r.proTokenReward} токенів Pro Pass!`);
             updateUI(); updateLeagueUI();
         };
 
-        function showLeagueRewardScene(index, rankName, imgPath) {
-            const screen = document.getElementById('league-reward-screen'); const card = document.getElementById('league-reward-card');
-            const title = document.getElementById('league-reward-title'); const img = document.getElementById('league-reward-img'); const name = document.getElementById('league-reward-name');
-            img.src = imgPath; name.textContent = `ОТРИМАНО СПРЕЙ: ${rankName}`;
-            if (index === 0) { card.style.border = "6px solid #cd7f32"; card.style.background = "radial-gradient(circle, #5c3a21 0%, #1a1005 100%)"; card.style.boxShadow = "0 0 40px rgba(205, 127, 50, 0.6)"; title.style.color = "#cd7f32"; img.style.filter = "drop-shadow(0 0 25px #cd7f32)"; } 
-            else if (index === 1) { card.style.border = "6px solid #c0c0c0"; card.style.background = "radial-gradient(circle, #4a4a4a 0%, #111 100%)"; card.style.boxShadow = "0 0 40px rgba(192, 192, 192, 0.6)"; title.style.color = "#c0c0c0"; img.style.filter = "drop-shadow(0 0 25px #c0c0c0)"; } 
-            else if (index === 2) { card.style.border = "6px solid #00e5ff"; card.style.background = "radial-gradient(circle, #005566 0%, #00111a 100%)"; card.style.boxShadow = "0 0 40px rgba(0, 229, 255, 0.6)"; title.style.color = "#00e5ff"; img.style.filter = "drop-shadow(0 0 35px #00e5ff)"; }
-            screen.style.display = 'flex';
+        // --- PRO PASS ---
+        function showProPassPurchasePopup() { if (state.get('proPassOwned')) return; document.getElementById('pro-pass-purchase-overlay').style.display = 'flex'; }
+        function closeProPassPurchasePopup() { document.getElementById('pro-pass-purchase-overlay').style.display = 'none'; }
+        function confirmProPassPurchase() {
+            if (state.get('gems') >= 100) {
+                state.add('gems', -100); state.set('proPassOwned', true); renderProPass(); closeProPassPurchasePopup();
+                alert("🎄 Pro Pass (1-й сезон) активовано!");
+            } else alert("Мало кристалів! Потрібно 100.");
+        }
+        function renderProPass() {
+            const container = document.getElementById('pro-pass-items-container'); if (!container) return;
+            container.innerHTML = '';
+            let proTokens = state.get('proTokens'); let currentLvl = Math.min(80, Math.floor(proTokens / 100) + 1); let proPassOwned = state.get('proPassOwned');
+            for (let i = 1; i <= 80; i++) {
+                let fItem = proFreePool[(i - 1) % proFreePool.length];
+                let pItem = proPaidPool[(i - 1) % proPaidPool.length];
+                if (i === 1) pItem = { img: 'Img/player_icon_stu_xmas.png', txt: 'ІКОНКА', type: 'icon', iconId: 'stu_xmas' };
+                else if (i === 5) pItem = { img: 'Img/spray_brawlidays26_6.png', txt: 'СПРЕЙ', type: 'spray', sprayId: 34 };
+                else if (i === 80) pItem = { img: 'Img/trophy_brawlbox.png', txt: 'ТРОФЕЙНИЙ', type: 'trophyBox', amt: 1 };
+
+                const row = document.createElement('div'); row.className = 'tier-row';
+                let isFreeClaimed = localStorage.getItem('proFreeClaimed_' + i) === 'true'; let isFreeClaimable = currentLvl >= i && !isFreeClaimed;
+                const fCard = document.createElement('div'); fCard.className = `tier-card ${isFreeClaimed ? 'claimed' : (isFreeClaimable ? 'claimable' : (currentLvl < i ? 'dimmed' : ''))}`;
+                if (isFreeClaimable) fCard.onclick = () => claimProPassReward(i, fItem, 'free');
+                fCard.innerHTML = `<img src="${fItem.img}" style="max-width:40px;"><span style="font-size:12px;">${fItem.txt}</span>`;
+                const tNum = document.createElement('div'); tNum.className = `tier-num ${currentLvl >= i ? 'reached' : ''}`; tNum.textContent = i;
+                let isPaidClaimed = localStorage.getItem('proPaidClaimed_' + i) === 'true'; let isPaidClaimable = currentLvl >= i && !isPaidClaimed && proPassOwned;
+                const pCard = document.createElement('div'); pCard.className = `tier-card ${!proPassOwned ? 'locked' : (isPaidClaimed ? 'claimed' : (isPaidClaimable ? 'claimable' : (currentLvl < i ? 'dimmed' : '')))}`;
+                if (isPaidClaimable) pCard.onclick = () => claimProPassReward(i, pItem, 'paid');
+                pCard.innerHTML = `<img src="${pItem.img}" style="max-width:40px;"><span style="font-size:12px;">${pItem.txt}</span>`;
+                row.append(fCard, tNum, pCard); container.appendChild(row);
+            }
+        }
+        function claimProPassReward(level, item, side) {
+            localStorage.setItem(side === 'free' ? 'proFreeClaimed_' + level : 'proPaidClaimed_' + level, 'true');
+            if (item.type === 'coins') { state.add('coins', item.amt); updateQuest(4, item.amt); }
+            else if (item.type === 'gems') state.add('gems', item.amt);
+            else if (item.type === 'blings') { state.add('blings', item.amt); updateQuest(5, item.amt); }
+            else if (item.type === 'box') { updateQuest(6); openShopBoxVisually(item.amt, 'Img/brawlbox.png'); }
+            else if (item.type === 'trophyBox') { updateQuest(6); openShopBoxVisually(1, 'Img/trophy_brawlbox.png'); }
+            else if (item.type === 'starrDrop') openStarrDrop(item.amt);
+            else if (item.type === 'icon') { unlockProfileIcon(item.iconId); alert("🎄 Іконку Pro Pass «Санта Сту» розблоковано!"); }
+            else if (item.type === 'spray') { let s = spraysData.find(x => x.id === item.sprayId); if (s) { s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); } alert("🎄 Сезонний спрей Pro Pass розблоковано!"); }
+            renderProPass();
         }
 
-        function startMinigame() {
-            showScreen('minigame-screen'); minigameTimeLeft = 60; targetsFound = 0; document.getElementById('minigame-timer').textContent = minigameTimeLeft;
-            targetSprayObj = spraysData[Math.floor(Math.random() * spraysData.length)];
-            document.getElementById('minigame-target-img').src = targetSprayObj.img;
-            generateMinigameCards();
-            clearInterval(minigameTimer);
-            minigameTimer = setInterval(() => { minigameTimeLeft--; document.getElementById('minigame-timer').textContent = minigameTimeLeft; if (minigameTimeLeft <= 0) endMinigame(false); }, 1000);
+        // --- КАЛЕНДАР (ЩОДНЯ ОБ 11:00 ЗА КИЄВОМ, 1-Й ПОДАРУНОК ОДРАЗУ) ---
+        function getKyivNowParts() {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Kyiv',
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).formatToParts(new Date());
+            const map = {};
+            parts.forEach(p => { if (p.type !== 'literal') map[p.type] = parseInt(p.value, 10); });
+            if (map.hour === 24) map.hour = 0;
+            return map;
         }
+        function getKyivCalendarCycleKey() {
+            const k = getKyivNowParts();
+            const d = new Date(Date.UTC(k.year, k.month - 1, k.day));
+            if (k.hour < 11) d.setUTCDate(d.getUTCDate() - 1);
+            return d.toISOString().slice(0, 10);
+        }
+        function getMsUntilNextKyiv11() {
+            const k = getKyivNowParts();
+            const secNow = k.hour * 3600 + k.minute * 60 + k.second;
+            const targetSec = 11 * 3600;
+            let diffSec = targetSec - secNow;
+            if (diffSec <= 0) diffSec += 86400;
+            return diffSec * 1000;
+        }
+        function formatCalendarCountdown(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            return `⏳ ${h}г ${String(m).padStart(2, '0')}хв ${String(s).padStart(2, '0')}с`;
+        }
+        function canClaimNextCalendarDay() {
+            if (calendarClaimedDays.length >= 14) return false;
+            if (calendarClaimedDays.length === 0) return true; // 1-й подарунок доступний одразу
+            const lastCycle = localStorage.getItem('calendarLastClaimCycle');
+            return !lastCycle || lastCycle !== getKyivCalendarCycleKey();
+        }
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid'); if (!grid) return;
+            grid.innerHTML = '';
+            const nextDay = calendarClaimedDays.length + 1;
+            const canClaimToday = canClaimNextCalendarDay();
+            const countdownText = formatCalendarCountdown(getMsUntilNextKyiv11());
 
-        function generateMinigameCards() {
-            const grid = document.getElementById('minigame-cards-grid'); grid.innerHTML = ''; let deck = [];
-            for (let i = 0; i < 3; i++) deck.push(targetSprayObj);
-            for (let i = 0; i < 13; i++) { let rnd; do { rnd = spraysData[Math.floor(Math.random() * spraysData.length)]; } while (rnd.img === targetSprayObj.img); deck.push(rnd); }
-            deck.sort(() => Math.random() - 0.5);
-            deck.forEach(spray => {
-                let card = document.createElement('div'); card.className = 'game-card'; let img = document.createElement('img'); img.src = spray.img; card.appendChild(img);
-                card.onclick = function() {
-                    if (this.classList.contains('revealed') || this.classList.contains('wrong')) return;
-                    if (spray.img === targetSprayObj.img) { this.classList.add('revealed'); targetsFound++; if (targetsFound === 3) endMinigame(true); } 
-                    else { this.classList.add('wrong'); setTimeout(() => { this.classList.remove('wrong'); }, 500); }
-                }; grid.appendChild(card);
+            calendarRewards.forEach(item => {
+                const isClaimed = calendarClaimedDays.includes(item.day);
+                const isAvailable = item.day === nextDay && canClaimToday;
+                const isWaitingNext = item.day === nextDay && !canClaimToday;
+                const isFinal = item.day === 14;
+                const card = document.createElement('div');
+                card.className = `cal-card ${isFinal ? 'cal-final' : ''} ${isClaimed ? 'cal-claimed' : (isAvailable ? 'cal-available' : 'cal-locked')}`;
+                const statusText = isClaimed ? 'ЗАБРАНО' : (isAvailable ? 'ЗАБРАТИ' : (isWaitingNext ? countdownText : '🔒 ЗАКРИТО'));
+                const statusAttr = isWaitingNext ? ' id="cal-next-timer"' : '';
+                if (isFinal) {
+                    card.innerHTML = `<div class="cal-img-wrap" style="width:72px; height:72px;"><img src="${item.img}" style="max-width:70px; max-height:70px;"></div><div class="cal-final-info"><div class="cal-day-badge">ДЕНЬ ${item.day} • ФІНАЛ</div><div class="cal-label" style="font-size:14px; color:var(--bs-gold);">${item.label}</div><div class="cal-status-btn"${statusAttr}>${statusText}</div></div>`;
+                } else {
+                    card.innerHTML = `<div class="cal-day-badge">ДЕНЬ ${item.day}</div><div class="cal-img-wrap"><img src="${item.img}"></div><div class="cal-label">${item.label}</div><div class="cal-status-btn"${statusAttr}>${statusText}</div>`;
+                }
+                if (isAvailable) card.onclick = () => claimCalendarDay(item);
+                grid.appendChild(card);
             });
         }
-
-        function endMinigame(isWin) {
-            clearInterval(minigameTimer); let pts = state.get('leaguePoints'); let currentRankIndex = 0;
-            for (let i = 0; i < leagueRanks.length; i++) { if (pts >= leagueRanks[i].minPts) currentRankIndex = i; }
-            let rank = leagueRanks[currentRankIndex];
-            if (isWin) { alert("ПЕРЕМОГА! +20 ОЧОК ЛІГИ"); state.add('leaguePoints', 20); } else { alert(`ЧАС ВИЙШОВ! Штраф: -${rank.penalty} ОЧОК`); state.set('leaguePoints', Math.max(0, pts - rank.penalty)); }
-            updateLeagueUI(); showScreen('league-screen');
+        function claimCalendarDay(item) {
+            if (calendarClaimedDays.includes(item.day) || !canClaimNextCalendarDay()) return;
+            calendarClaimedDays.push(item.day);
+            localStorage.setItem('calendarClaimedDays', JSON.stringify(calendarClaimedDays));
+            localStorage.setItem('calendarLastClaimCycle', getKyivCalendarCycleKey());
+            if (item.type === 'coins') { state.add('coins', item.amt); updateQuest(4, item.amt); alert(`🎁 День ${item.day}: отримано +${item.amt} монет!`); }
+            else if (item.type === 'gems') { state.add('gems', item.amt); alert(`🎁 День ${item.day}: отримано +${item.amt} кристалів!`); }
+            else if (item.type === 'box') { updateQuest(6); openShopBoxVisually(item.amt, 'Img/brawlbox.png'); }
+            else if (item.type === 'starrDrop') openStarrDrop(item.amt);
+            else if (item.type === 'icon') { unlockProfileIcon('brawlidays2'); alert(`🎁 День ${item.day}: отримано іконку Бравлідейс!`); }
+            else if (item.type === 'freeSpray') {
+                let s = spraysData.find(x => x.id === item.sprayId);
+                if (s) { s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); }
+                alert(`🎁 День 14: Безкоштовний спрей Бравлідейс розблоковано!`);
+            }
+            renderCalendar();
         }
+        setInterval(() => {
+            const calScreen = document.getElementById('calendar-screen');
+            if (calScreen && calScreen.style.display === 'flex') {
+                const timerEl = document.getElementById('cal-next-timer');
+                if (timerEl) {
+                    if (canClaimNextCalendarDay()) renderCalendar();
+                    else timerEl.textContent = formatCalendarCountdown(getMsUntilNextKyiv11());
+                }
+            }
+        }, 1000);
 
+        // --- НАВІГАЦІЯ ТА ІНШІ ЕКРАНИ ---
+        function toggleSettings(show) { document.getElementById('settings-overlay').style.display = show ? 'flex' : 'none'; }
+        function resetGameProgress() { if (confirm("Скинути все?")) { localStorage.clear(); location.reload(); } }
         function showScreen(id) {
-            toggleSettings(false); document.querySelectorAll('#game-screen, #shop-screen, #sprays-screen, #spray-pass-screen, #league-screen, #minigame-screen').forEach(s => s.style.display = 'none');
+            toggleSettings(false);
+            document.querySelectorAll('#game-screen, #shop-screen, #sprays-screen, #spray-pass-screen, #league-screen, #minigame-screen, #calendar-screen, #icons-screen, #pro-pass-screen, #mega-tree-screen, #catch-game-screen').forEach(s => s.style.display = 'none');
             document.getElementById(id).style.display = 'flex';
             if(id === 'sprays-screen') renderSprays();
             if(id === 'spray-pass-screen') { renderPass(); renderQuests(); }
             if(id === 'league-screen') updateLeagueUI();
+            if(id === 'pro-pass-screen') renderProPass();
+            if(id === 'calendar-screen') renderCalendar();
+            if(id === 'icons-screen') renderProfileIcons();
         }
 
         function showPassPurchasePopup() { if(state.get('passPlusOwned')) return; document.getElementById('pass-purchase-overlay').style.display = 'flex'; }
         function closePassPurchasePopup() { document.getElementById('pass-purchase-overlay').style.display = 'none'; }
         function confirmPassPurchase() { if(state.get('gems') >= 139) { state.add('gems', -139); state.set('passPlusOwned', true); renderPass(); closePassPurchasePopup(); } else alert("Мало гемів!"); }
-        
-        function updateQuest(id, amt = 1) {
-            let q = quests.find(x => x.id === id);
-            if (q && !q.done) {
-                q.current = Math.min(q.goal, q.current + amt); localStorage.setItem(`quest_${id}`, q.current);
-                if (q.current >= q.goal) { q.done = true; state.add('tokens', q.reward); localStorage.setItem(`quest_${id}_done`, 'true'); }
-            }
-        }
-
+        function updateQuest(id, amt = 1) { let q = quests.find(x => x.id === id); if (q && !q.done) { q.current = Math.min(q.goal, q.current + amt); localStorage.setItem(`quest_${id}`, q.current); if (q.current >= q.goal) { q.done = true; state.add('tokens', q.reward); localStorage.setItem(`quest_${id}_done`, 'true'); } } }
         function clickMain() { state.add('coins', 2); state.add('tokens', 1); updateQuest(1); updateQuest(4, 2); }
-
         function switchPassTab(t) { document.getElementById('rewards-view').style.display = t === 'rewards' ? 'flex' : 'none'; document.getElementById('quests-view').style.display = t === 'quests' ? 'block' : 'none'; document.getElementById('tab-rew').classList.toggle('active', t === 'rewards'); document.getElementById('tab-qst').classList.toggle('active', t === 'quests'); }
 
         function renderPass() {
@@ -596,7 +1444,9 @@
             let tokens = state.get('tokens'); let currentLvl = Math.floor(tokens / 100) + 1; let passPlusOwned = state.get('passPlusOwned');
             for(let i=1; i<=50; i++) {
                 let fItem = freePool[i % freePool.length]; let pItem = paidPool[i % paidPool.length];
-                if (i === 1) pItem = { img: 'Img/player_icon_bp_sandsoftime.png', txt: 'ІКОНКА' }; else if (i === 5) pItem = { img: 'Img/spray_bp_dark_sands.png', txt: 'СПРЕЙ', isSpray: true, sprayId: 30 }; else if (i === 50) pItem = { img: 'Img/trophy_brawlbox.png', txt: 'ТРОФЕЙНИЙ' };
+                if (i === 1) pItem = { img: 'Img/player_icon_xmas_panoro.png', txt: 'ІКОНКА', isIcon: true, iconId: 'xmas_panoro' };
+                else if (i === 5) pItem = { img: 'Img/spray_brawlidays26_7.png', txt: 'СПРЕЙ', isSpray: true, sprayId: 33 };
+                else if (i === 50) pItem = { img: 'Img/trophy_brawlbox.png', txt: 'ТРОФЕЙНИЙ' };
                 const row = document.createElement('div'); row.className = 'tier-row';
                 let isFreeClaimed = localStorage.getItem('passFreeClaimed_' + i) === 'true'; let isFreeClaimable = currentLvl >= i && !isFreeClaimed;
                 const fCard = document.createElement('div'); fCard.className = `tier-card ${isFreeClaimed ? 'claimed' : (isFreeClaimable ? 'claimable' : (currentLvl < i ? 'dimmed' : ''))}`;
@@ -604,27 +1454,22 @@
                 fCard.innerHTML = `<img src="${fItem.img}" style="max-width:40px;"><span style="font-size:12px;">${fItem.txt}</span>`;
                 const tNum = document.createElement('div'); tNum.className = `tier-num ${currentLvl >= i ? 'reached' : ''}`; tNum.textContent = i;
                 let isPaidClaimed = localStorage.getItem('passPaidClaimed_' + i) === 'true'; let isPaidClaimable = currentLvl >= i && !isPaidClaimed && passPlusOwned;
-                const pCard = document.createElement('div'); pCard.className = `tier-card ${!passPlusOwned ? 'locked' : (isPaidClaimed ? 'claimed' : (isPaidClaimable ? 'claimable' : (currentLvl < i ? 'dimmed' : '')))}`; 
+                const pCard = document.createElement('div'); pCard.className = `tier-card ${!passPlusOwned ? 'locked' : (isPaidClaimed ? 'claimed' : (isPaidClaimable ? 'claimable' : (currentLvl < i ? 'dimmed' : '')))}`;
                 if (isPaidClaimable) pCard.onclick = () => claimPassReward(i, pItem, 'paid');
                 pCard.innerHTML = `<img src="${pItem.img}" style="max-width:40px;"><span style="font-size:12px;">${pItem.txt}</span>`;
                 row.append(fCard, tNum, pCard); container.appendChild(row);
             }
         }
-
         function claimPassReward(level, item, type) {
             localStorage.setItem(type === 'free' ? 'passFreeClaimed_' + level : 'passPaidClaimed_' + level, 'true');
-            if (item.img.includes('box')) { updateQuest(6); openShopBoxVisually(1, 'Img/brawlbox.png'); } 
+            if (item.img.includes('box')) { updateQuest(6); openShopBoxVisually(1, 'Img/brawlbox.png'); }
             else if (item.img.includes('image71')) openStarrDrop(1);
-            else if (item.isSpray) { let spray = spraysData.find(s => s.id === item.sprayId); if (spray) { spray.locked = false; localStorage.setItem(`spray_locked_${spray.id}`, 'false'); } } 
+            else if (item.isIcon) { unlockProfileIcon(item.iconId); alert("Нову іконку профілю розблоковано!"); }
+            else if (item.isSpray) { let s = spraysData.find(x => x.id === item.sprayId); if (s) { s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); alert("Спрей 6-го сезону розблоковано!"); } }
             else { let amt = parseInt(item.txt) || 50; if (item.img.includes('coin')) { state.add('coins', amt); updateQuest(4, amt); } else if (item.img.includes('1194')) state.add('gems', amt); else { state.add('blings', amt); updateQuest(5, amt); } }
             renderPass();
         }
-
-        function renderQuests() {
-            const list = document.getElementById('quests-list'); list.innerHTML = '';
-            quests.forEach(q => { list.innerHTML += `<div class="quest-card" style="${q.done ? 'opacity:0.6;' : ''}"><div class="quest-info"><h4>${q.title}</h4><small>${q.current} / ${q.goal}</small></div><div class="quest-reward">${q.done ? '✅' : '+'+q.reward}</div></div>`; });
-        }
-
+        function renderQuests() { const list = document.getElementById('quests-list'); list.innerHTML = ''; quests.forEach(q => { list.innerHTML += `<div class="quest-card" style="${q.done ? 'opacity:0.6;' : ''}"><div><h4>${q.title}</h4><small>${q.current} / ${q.goal}</small></div><div style="color:var(--bs-gold); font-size:18px;">${q.done ? '✅' : '+'+q.reward}</div></div>`; }); }
         function renderSprays() {
             const grid = document.getElementById('sprays-grid'); grid.innerHTML = ''; let sel = state.get('selectedSpray');
             spraysData.forEach(s => {
@@ -635,251 +1480,201 @@
             });
         }
 
-        function openShop() { showScreen('shop-screen'); updateQuest(2); checkCompensationStatus(); }
-
-        // --- УНІВЕРСАЛЬНЕ ВІДКРИТТЯ БОКСІВ ІЗ ЧЕРГОЮ ---
-        function openShopBoxVisually(count = 1, imgSrc = 'Img/brawlbox.png') { 
-            remainingBoxesQueue = count;
-            const badge = document.getElementById('box-counter-display');
-            if (remainingBoxesQueue > 1) { badge.style.display = 'block'; badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingBoxesQueue}`; } else { badge.style.display = 'none'; }
-            
-            document.getElementById('box-opening-screen').style.display = 'flex'; 
-            const box = document.getElementById('box-anim');
-            box.src = imgSrc;
-            box.style.display = 'block'; 
-            box.classList.remove('shaking');
-            document.getElementById('box-reward-info').style.display = 'none'; 
+        // --- МАГАЗИН ТА БОКСИ ---
+        function openShop() { showScreen('shop-screen'); updateQuest(2); checkCompensationStatus(); checkPrevBundleStatus(); }
+        function buyPrevSeasonBundle() {
+            if (localStorage.getItem('prevSeasonBundleClaimed') === 'true') return;
+            if (state.get('gems') >= 2) {
+                state.add('gems', -2); localStorage.setItem('prevSeasonBundleClaimed', 'true');
+                unlockProfileIcon('sandsoftime');
+                let s = spraysData.find(x => x.id === 30); if (s) { s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); }
+                checkPrevBundleStatus(); alert("🎄 Комплект 5-го сезону придбано!");
+            } else alert("Мало гемів!");
         }
-
-        function tryOpenShopBox() { 
-            const last = localStorage.getItem('lastBoxTime'); 
-            if (last && (Date.now() - parseInt(last) < 3600000)) return; 
-            localStorage.setItem('lastBoxTime', Date.now().toString()); 
-            updateQuest(6); 
-            openShopBoxVisually(1, 'Img/brawlbox.png'); 
+        function checkPrevBundleStatus() {
+            const b = document.getElementById('prev-season-bundle-offer'); if (!b) return;
+            if (localStorage.getItem('prevSeasonBundleClaimed') === 'true') { b.classList.add('claimed-offer'); document.getElementById('prev-bundle-label').textContent = "КУПЛЕНО"; document.getElementById('prev-bundle-btn').style.display = 'none'; }
         }
-
+        function openShopBoxVisually(count = 1, imgSrc = 'Img/brawlbox.png') {
+            remainingBoxesQueue = count; const badge = document.getElementById('box-counter-display');
+            badge.style.display = remainingBoxesQueue > 1 ? 'block' : 'none'; badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingBoxesQueue}`;
+            document.getElementById('box-opening-screen').style.display = 'flex';
+            const box = document.getElementById('box-anim'); box.src = imgSrc; box.style.display = 'block'; box.classList.remove('shaking');
+            document.getElementById('box-reward-info').style.display = 'none';
+        }
+        function tryOpenShopBox() {
+            const last = localStorage.getItem('lastBoxTime'); if (last && (Date.now() - parseInt(last) < 3600000)) return;
+            localStorage.setItem('lastBoxTime', Date.now().toString()); updateQuest(6); openShopBoxVisually(1, 'Img/brawlbox.png');
+        }
         function processBoxReward() {
-            if (isOpeningBox) return;
-            isOpeningBox = true;
-            const box = document.getElementById('box-anim'); box.classList.add('shaking'); 
+            if (isOpeningBox) return; isOpeningBox = true;
+            const box = document.getElementById('box-anim'); box.classList.add('shaking');
             setTimeout(() => {
-                const flash = document.getElementById('screen-flash'); flash.style.display = 'block'; flash.style.opacity = '1';
+                triggerFlash();
                 setTimeout(() => {
-                    flash.style.opacity = '0'; setTimeout(() => flash.style.display = 'none', 300);
-                    
-                    const loot = RewardFactory.generateLoot('box');
-                    state.add(loot.type, loot.amount);
-                    
-                    box.style.display = 'none';
-                    document.getElementById('box-res-img').src = loot.img;
-                    document.getElementById('box-res-amt').textContent = `+${loot.amount}`;
-                    document.getElementById('box-reward-info').style.display = 'block';
-                    isOpeningBox = false;
+                    const boxRewards = [{n:'coins', i:'Img/coin.png', min:40, max:150}, {n:'gems', i:'Img/image1194.png', min:2, max:10}, {n:'blings', i:'Img/icon_bling.png', min:10, max:30}];
+                    const r = boxRewards[Math.floor(Math.random() * boxRewards.length)];
+                    const amt = Math.floor(Math.random() * (r.max - r.min + 1)) + r.min;
+                    state.add(r.n, amt);
+                    box.style.display = 'none'; document.getElementById('box-res-img').src = r.i; document.getElementById('box-res-amt').textContent = `+${amt}`;
+                    document.getElementById('box-reward-info').style.display = 'block'; isOpeningBox = false;
                 }, 100);
-            }, 600);
+            }, 550);
         }
-
-        function closeBox() { 
+        function closeBox() {
             if (remainingBoxesQueue > 1) {
-                remainingBoxesQueue--;
-                const badge = document.getElementById('box-counter-display');
-                badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingBoxesQueue}`;
+                remainingBoxesQueue--; document.getElementById('box-counter-display').textContent = `ЗАЛИШИЛОСЬ: ${remainingBoxesQueue}`;
                 document.getElementById('box-reward-info').style.display = 'none';
-                const box = document.getElementById('box-anim');
-                box.style.display = 'block';
-                box.classList.remove('shaking');
-            } else {
-                remainingBoxesQueue = 0;
-                document.getElementById('box-opening-screen').style.display = 'none'; 
-                document.getElementById('box-counter-display').style.display = 'none';
-            }
+                const box = document.getElementById('box-anim'); box.style.display = 'block'; box.classList.remove('shaking');
+            } else { remainingBoxesQueue = 0; document.getElementById('box-opening-screen').style.display = 'none'; document.getElementById('box-counter-display').style.display = 'none'; }
         }
-        // ----------------------------------------------
+        function claimCompensationBoxes() { if (localStorage.getItem('compTrophyBoxesClaimed') === 'true') return; localStorage.setItem('compTrophyBoxesClaimed', 'true'); checkCompensationStatus(); openShopBoxVisually(20, 'Img/trophy_brawlbox.png'); }
+        function checkCompensationStatus() { const b = document.getElementById('comp-box-offer'); if (!b) return; if (localStorage.getItem('compTrophyBoxesClaimed') === 'true') { b.classList.add('claimed-offer'); document.getElementById('comp-box-label').textContent = "ЗАБРАНО"; document.getElementById('comp-box-btn').style.display = 'none'; } }
 
-        function openStarrDrop(count = 1) { 
-            remainingDropsQueue = count;
-            const badge = document.getElementById('drop-counter-display');
-            if (remainingDropsQueue > 1) { badge.style.display = 'block'; badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingDropsQueue}`; } else { badge.style.display = 'none'; }
-            document.getElementById('starr-drop-screen').style.display = 'flex'; 
-            document.getElementById('starr-drop-img').style.display = 'block'; 
-            document.getElementById('close-starr-btn').style.display = (remainingDropsQueue > 1) ? 'none' : 'block'; 
-            document.getElementById('drop-reward').style.display = 'none'; 
-        }
-        
-        function triggerStarrDrop() {
-            if (isOpeningDrop) return; isOpeningDrop = true;
-            updateQuest(3); const loot = RewardFactory.generateLoot('starrDrop');
-            if(loot.isSpray) { loot.obj.locked = false; localStorage.setItem(`spray_locked_${loot.obj.id}`, 'false'); } else state.add(loot.type, loot.amount);
-            document.getElementById('starr-drop-img').style.display = 'none'; document.getElementById('close-starr-btn').style.display = 'none'; 
-            document.getElementById('drop-res-img').src = loot.isSpray ? loot.obj.img : loot.fallbackImg; document.getElementById('drop-res-rarity').textContent = loot.isSpray ? loot.obj.rarity : loot.fallbackRarity;
-            document.getElementById('drop-border').style.borderColor = loot.isSpray ? loot.obj.color : loot.fallbackColor; document.getElementById('drop-reward').style.display = 'block'; 
-        }
-
-        function handleStarrDropConfirmClick() {
-            isOpeningDrop = false; 
-            if (remainingDropsQueue > 1) {
-                remainingDropsQueue--; const badge = document.getElementById('drop-counter-display'); badge.textContent = `ЗАЛИШИЛОСЬ: ${remainingDropsQueue}`;
-                document.getElementById('drop-reward').style.display = 'none'; document.getElementById('starr-drop-img').style.display = 'block';
-            } else { remainingDropsQueue = 0; closeStarrDrop(); }
-        }
-        function closeStarrDrop() { document.getElementById('starr-drop-screen').style.display = 'none'; document.getElementById('drop-counter-display').style.display = 'none'; }
-
-        // --- АКЦІЯ 20 ТРОФЕЙНИХ БОКСІВ ---
-        function claimCompensationBoxes() {
-            if (localStorage.getItem('compTrophyBoxesClaimed') === 'true') return;
-            localStorage.setItem('compTrophyBoxesClaimed', 'true');
-            checkCompensationStatus();
-            openShopBoxVisually(20, 'Img/trophy_brawlbox.png');
-        }
-
-        function checkCompensationStatus() {
-            const banner = document.getElementById('comp-box-offer');
-            const label = document.getElementById('comp-box-label');
-            const btn = document.getElementById('comp-box-btn');
-            if(!banner) return;
-            if (localStorage.getItem('compTrophyBoxesClaimed') === 'true') {
-                banner.classList.add('claimed-offer');
-                label.textContent = "ЗАБРАНО"; label.style.background = "rgba(0,0,0,0.5)"; label.style.color = "#aaa";
-                btn.style.display = 'none';
-            }
-        }
-        
-        // --- ЩОДЕННІ ПОДАРУНКИ (О 11:00) ---
         function checkAndGenerateDailyGift() {
-            let resetTime = localStorage.getItem('dailyGiftResetTime');
-            let now = Date.now();
-            
+            let resetTime = localStorage.getItem('dailyGiftResetTime'); let now = Date.now();
             if (!resetTime || now >= parseInt(resetTime)) {
-                let d = new Date();
-                let next11 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 11, 0, 0, 0);
-                if (now >= next11.getTime()) {
-                    next11.setDate(next11.getDate() + 1);
-                }
-                
-                const types = [
-                    { id: 'coins', img: 'Img/coin.png', name: '100 МОНЕТ', amt: 100 },
-                    { id: 'gems', img: 'Img/image1194.png', name: '5 ГЕМІВ', amt: 5 },
-                    { id: 'blings', img: 'Img/icon_bling.png', name: '20 БЛІНГІВ', amt: 20 },
-                    { id: 'starrDrop', img: 'Img/image71.png', name: 'STARR DROP', amt: 1 }
-                ];
-                let picked = types[Math.floor(Math.random() * types.length)];
-                
+                let d = new Date(); let next11 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 11, 0, 0, 0);
+                if (now >= next11.getTime()) next11.setDate(next11.getDate() + 1);
+                const types = [{ id: 'coins', img: 'Img/coin.png', name: '100 МОНЕТ', amt: 100 }, { id: 'gems', img: 'Img/image1194.png', name: '5 ГЕМІВ', amt: 5 }, { id: 'blings', img: 'Img/icon_bling.png', name: '20 БЛІНГІВ', amt: 20 }, { id: 'starrDrop', img: 'Img/image71.png', name: 'STARR DROP', amt: 1 }];
                 localStorage.setItem('dailyGiftResetTime', next11.getTime().toString());
-                localStorage.setItem('dailyGiftType', JSON.stringify(picked));
+                localStorage.setItem('dailyGiftType', JSON.stringify(types[Math.floor(Math.random() * types.length)]));
                 localStorage.setItem('dailyGiftClaimed', 'false');
             }
             updateDailyGiftUI();
         }
-
         function updateDailyGiftUI() {
-            const banner = document.getElementById('daily-gift-offer'); const label = document.getElementById('daily-gift-timer-label');
-            const img = document.getElementById('daily-gift-img'); const nameLabel = document.getElementById('daily-gift-name'); const btn = document.getElementById('daily-gift-btn');
-            if (!banner) return;
-
-            let gift = JSON.parse(localStorage.getItem('dailyGiftType'));
-            let claimed = localStorage.getItem('dailyGiftClaimed') === 'true';
-            let resetTime = parseInt(localStorage.getItem('dailyGiftResetTime'));
-            let now = Date.now();
-            
-            if (gift) { img.src = gift.img; nameLabel.textContent = gift.name; }
-
+            const b = document.getElementById('daily-gift-offer'); if (!b) return;
+            let gift = JSON.parse(localStorage.getItem('dailyGiftType')); let claimed = localStorage.getItem('dailyGiftClaimed') === 'true'; let resetTime = parseInt(localStorage.getItem('dailyGiftResetTime'));
+            if (gift) { document.getElementById('daily-gift-img').src = gift.img; document.getElementById('daily-gift-name').textContent = gift.name; }
             if (claimed) {
-                banner.classList.add('claimed-offer'); btn.style.display = 'none';
-                let diff = resetTime - now;
-                let h = Math.floor(diff / 3600000); let m = Math.floor((diff % 3600000) / 60000); let s = Math.floor((diff % 60000) / 1000);
-                label.textContent = `ОНОВЛЕННЯ: ${h}г ${m}хв`; label.style.background = "rgba(0,0,0,0.5)"; label.style.color = "#aaa";
-            } else {
-                banner.classList.remove('claimed-offer'); btn.style.display = 'flex';
-                label.textContent = "ЩОДЕННИЙ ПОДАРУНОК"; label.style.background = "rgba(74, 222, 128, 0.8)"; label.style.color = "black";
-            }
+                b.classList.add('claimed-offer'); document.getElementById('daily-gift-btn').style.display = 'none';
+                let diff = Math.max(0, resetTime - Date.now());
+                document.getElementById('daily-gift-timer-label').textContent = `ОНОВЛЕННЯ: ${Math.floor(diff/3600000)}г ${Math.floor((diff%3600000)/60000)}хв`;
+            } else { b.classList.remove('claimed-offer'); document.getElementById('daily-gift-btn').style.display = 'flex'; document.getElementById('daily-gift-timer-label').textContent = "ЩОДЕННИЙ ПОДАРУНОК"; }
         }
-
         function claimDailyGift() {
             if (localStorage.getItem('dailyGiftClaimed') === 'true') return;
-            let gift = JSON.parse(localStorage.getItem('dailyGiftType'));
-            localStorage.setItem('dailyGiftClaimed', 'true');
-            
-            if (gift.id === 'starrDrop') { openStarrDrop(1); } 
-            else { state.add(gift.id, gift.amt); alert(`Отримано: ${gift.name}`); }
+            let gift = JSON.parse(localStorage.getItem('dailyGiftType')); localStorage.setItem('dailyGiftClaimed', 'true');
+            if (gift.id === 'starrDrop') openStarrDrop(1); else { state.add(gift.id, gift.amt); alert(`Отримано: ${gift.name}`); }
             updateDailyGiftUI();
         }
-        // ---------------------------------
 
-        function openSprayPack() { document.getElementById('spray-pack-screen').style.display = 'flex'; document.getElementById('spray-pack-img').style.display = 'block'; document.getElementById('pack-reward').style.display = 'none'; }
+        function openSprayPack() { isOpeningPack = false; document.getElementById('spray-pack-screen').style.display = 'flex'; const img = document.getElementById('spray-pack-img'); img.style.display = 'block'; img.classList.remove('shaking'); document.getElementById('pack-rays').style.display = 'none'; document.getElementById('pack-reward').style.display = 'none'; }
         function triggerSprayPack() {
-            const loot = RewardFactory.generateLoot('sprayPack');
-            if(loot.isSpray) { loot.obj.locked = false; localStorage.setItem(`spray_locked_${loot.obj.id}`, 'false'); } else state.add(loot.type, loot.amount);
-            document.getElementById('spray-pack-img').style.display = 'none'; document.getElementById('pack-res-img').src = loot.isSpray ? loot.obj.img : loot.fallbackImg; document.getElementById('pack-res-rarity').textContent = loot.isSpray ? loot.obj.rarity : loot.fallbackRarity;
-            document.getElementById('pack-border').style.borderColor = loot.isSpray ? loot.obj.color : loot.fallbackColor; document.getElementById('pack-reward').style.display = 'block'; 
+            if (isOpeningPack) return; isOpeningPack = true;
+            const img = document.getElementById('spray-pack-img'); img.classList.add('shaking');
+            setTimeout(() => {
+                triggerFlash();
+                setTimeout(() => {
+                    let lockedPack = spraysData.filter(s => s.locked && s.packExclusive);
+                    let resImg, resAmt, resRarity, resColor;
+                    if (lockedPack.length > 0) {
+                        const win = lockedPack[Math.floor(Math.random() * lockedPack.length)];
+                        win.locked = false; localStorage.setItem(`spray_locked_${win.id}`, 'false');
+                        resImg = win.img; resAmt = 'ЕКСКЛЮЗИВНИЙ СПРЕЙ!'; resRarity = win.rarity; resColor = win.color;
+                    } else { state.add('blings', 50); resImg = 'Img/icon_bling.png'; resAmt = '+50 БЛІНГІВ'; resRarity = 'КОМПЕНСАЦІЯ'; resColor = '#ffcc00'; }
+                    img.classList.remove('shaking'); img.style.display = 'none'; document.getElementById('pack-rays').style.display = 'block';
+                    document.getElementById('pack-res-img').src = resImg; document.getElementById('pack-res-amount').textContent = resAmt;
+                    document.getElementById('pack-res-rarity').textContent = resRarity; document.getElementById('pack-res-rarity').style.color = resColor;
+                    document.getElementById('pack-border').style.borderColor = resColor; document.getElementById('pack-reward').style.display = 'block'; isOpeningPack = false;
+                }, 90);
+            }, 520);
         }
         function closeSprayPack() { document.getElementById('spray-pack-screen').style.display = 'none'; }
 
         function checkShopTimer() {
-            const last = localStorage.getItem('lastBoxTime'); const banner = document.getElementById('free-box-offer'); const label = document.getElementById('box-status-label'); const btn = document.getElementById('box-status-btn');
+            const last = localStorage.getItem('lastBoxTime'); const b = document.getElementById('free-box-offer');
             if (last) {
                 const elapsed = Date.now() - parseInt(last);
-                if (elapsed < 3600000) { const rem = 3600000 - elapsed; label.textContent = `${Math.floor(rem/60000)}:${Math.floor((rem%60000)/1000).toString().padStart(2,'0')}`; banner.classList.add('claimed-offer'); btn.style.display = 'none';
-                } else { label.textContent = "БЕЗКОШТОВНО"; banner.classList.remove('claimed-offer'); btn.style.display = 'flex'; }
+                if (elapsed < 3600000) { const rem = 3600000 - elapsed; document.getElementById('box-status-label').textContent = `${Math.floor(rem/60000)}:${Math.floor((rem%60000)/1000).toString().padStart(2,'0')}`; b.classList.add('claimed-offer'); document.getElementById('box-status-btn').style.display = 'none'; }
+                else { document.getElementById('box-status-label').textContent = "БЕЗКОШТОВНО"; b.classList.remove('claimed-offer'); document.getElementById('box-status-btn').style.display = 'flex'; }
             }
-            checkAndGenerateDailyGift(); // Оновлюємо таймер щоденного подарунку
+            checkAndGenerateDailyGift();
         }
-        
         function buyOffer(type, price, amount) { if (state.get('gems') >= price) { state.add('gems', -price); state.add(type, amount); } else alert("Мало гемів!"); }
         function buyBoxOffer(price) { if (state.get('gems') >= price) { state.add('gems', -price); updateQuest(6); openShopBoxVisually(1, 'Img/brawlbox.png'); } else alert("Мало гемів!"); }
         function buyStarrDropOffer(price) { if (state.get('gems') >= price) { state.add('gems', -price); openStarrDrop(1); } else alert("Мало гемів!"); }
         function buySprayOffer(sprayId, price) {
-            let spray = spraysData.find(s => s.id === sprayId); if (!spray) return;
-            if (!spray.locked) { alert("У вас вже є цей спрей!"); return; }
-            if (state.get('gems') >= price) { state.add('gems', -price); spray.locked = false; localStorage.setItem(`spray_locked_${spray.id}`, 'false'); updateQuest(2); alert("Спрей успішно придбано!"); renderSprays(); } else { alert("Мало гемів!"); }
+            let s = spraysData.find(x => x.id === sprayId); if (!s) return;
+            if (!s.locked) { alert("У вас вже є цей спрей!"); return; }
+            if (state.get('gems') >= price) { state.add('gems', -price); s.locked = false; localStorage.setItem(`spray_locked_${s.id}`, 'false'); updateQuest(2); alert("Спрей придбано!"); renderSprays(); } else alert("Мало гемів!");
         }
 
-        setInterval(checkShopTimer, 1000); updateUI(); updateLeagueUI(); 
+        // --- ТАЙМЕРИ СЕЗОНІВ ---
+        function formatDiff(diff) {
+            const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+            return `${d}д ${h}г ${m}хв ${s}с`;
+        }
+        function initAllTimers() {
+            const passEnd = new Date('2027-01-20T12:00:00+02:00').getTime();
+            const proPassEnd = new Date('2027-01-19T12:00:00+02:00').getTime();
+            const megaTreeEnd = new Date('2027-01-15T12:00:00+02:00').getTime();
 
-        function handleMusicToggle(isEnabled) { localStorage.setItem('musicEnabled', isEnabled); const music = document.getElementById('menu-music'); if (!music) return; if (isEnabled) { music.volume = 0.4; music.play().catch(e => console.log("Waiting for interaction.")); } else { music.pause(); } }
+            function tick() {
+                const now = Date.now();
+                const pEl = document.getElementById('pass-timer-text');
+                if (pEl) pEl.textContent = passEnd - now > 0 ? formatDiff(passEnd - now) : "НОВИЙ СЕЗОН О 12:00!";
+                const lEl = document.getElementById('league-timer-text');
+                if (lEl) {
+                    if (passEnd - now > 0) lEl.textContent = formatDiff(passEnd - now);
+                    else {
+                        if (localStorage.getItem('rankedSeasonResetDone_2027_01') !== 'true') {
+                            state.set('leaguePoints', 0);
+                            claimedLeagueRewards = [];
+                            localStorage.removeItem('claimedLeagueRewardsV2');
+                            localStorage.setItem('rankedSeasonResetDone_2027_01', 'true');
+                            updateLeagueUI();
+                        }
+                        lEl.textContent = "НОВИЙ СЕЗОН РОЗПОЧАТО!";
+                    }
+                }
+                const ppEl = document.getElementById('pro-pass-timer-text');
+                if (ppEl) ppEl.textContent = proPassEnd - now > 0 ? formatDiff(proPassEnd - now) : "НОВИЙ PRO PASS ВЖЕ ДОСТУПНИЙ!";
+                const mtEl = document.getElementById('megatree-timer-text');
+                if (mtEl) mtEl.textContent = megaTreeEnd - now > 0 ? formatDiff(megaTreeEnd - now) : "ПОДІЮ ЗАВЕРШЕНО!";
+            }
+            tick(); setInterval(tick, 1000);
+        }
+        initAllTimers();
+
+        setInterval(checkShopTimer, 1000); updateUI(); updateLeagueUI();
+
+        function handleMusicToggle(isEnabled) { localStorage.setItem('musicEnabled', isEnabled); const m = document.getElementById('menu-music'); if (!m) return; if (isEnabled) { m.volume = 0.4; m.play().catch(() => {}); } else m.pause(); }
         function playMenuMusic() {
-            const music = document.getElementById('menu-music'); if (localStorage.getItem('musicEnabled') === 'false') return;
-            if (music) { music.volume = 0.4; music.play().catch(e => { const startOnInteraction = () => { if (localStorage.getItem('musicEnabled') !== 'false') music.play(); window.removeEventListener('click', startOnInteraction); window.removeEventListener('touchstart', startOnInteraction); }; window.addEventListener('click', startOnInteraction); window.addEventListener('touchstart', startOnInteraction); }); }
+            const m = document.getElementById('menu-music'); if (localStorage.getItem('musicEnabled') === 'false') return;
+            if (m) { m.volume = 0.4; m.play().catch(() => { const s = () => { if (localStorage.getItem('musicEnabled') !== 'false') m.play(); window.removeEventListener('click', s); window.removeEventListener('touchstart', s); }; window.addEventListener('click', s); window.addEventListener('touchstart', s); }); }
         }
 
-        function initLeagueTimer() {
-            const DURATION_MS = (12 * 24 * 60 * 60 * 1000); // 12 днів
-            let seasonEnd = localStorage.getItem('leagueSeasonEnd');
-            if (!seasonEnd) { seasonEnd = Date.now() + DURATION_MS; localStorage.setItem('leagueSeasonEnd', seasonEnd.toString()); } else { seasonEnd = parseInt(seasonEnd); }
-            const timerElement = document.getElementById('league-timer-text');
-            function updateTimer() {
-                const now = Date.now(); const diff = seasonEnd - now;
-                if (diff <= 0) { timerElement.textContent = "СЕЗОН ЗАВЕРШЕНО!"; timerElement.style.color = "var(--bs-red)"; return; }
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24)); const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)); const secs = Math.floor((diff % (1000 * 60)) / 1000);
-                timerElement.textContent = `${days}д ${hours}г ${mins}хв ${secs}с`;
+        function initSnow() {
+            const canvas = document.getElementById('snow-canvas'); if (!canvas) return;
+            const ctx = canvas.getContext('2d'); let flakes = [];
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+            for (let i = 0; i < 60; i++) flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 3.5 + 1.2, speed: Math.random() * 1.4 + 0.5, drift: Math.random() * 0.8 - 0.4, alpha: Math.random() * 0.6 + 0.35 });
+            function drawSnow() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i]; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`; ctx.fill();
+                    f.y += f.speed; f.x += f.drift + Math.sin(f.y * 0.015) * 0.35;
+                    if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width + 5) f.x = -5; if (f.x < -5) f.x = canvas.width + 5;
+                }
+                requestAnimationFrame(drawSnow);
             }
-            updateTimer(); setInterval(updateTimer, 1000);
+            drawSnow();
         }
-        initLeagueTimer();
-
-        function initPassTimer() {
-            const PASS_DURATION_MS = (9 * 24 * 60 * 60 * 1000); // 9 днів
-            let passSeasonEnd = localStorage.getItem('passSeasonEnd');
-            if (!passSeasonEnd) { passSeasonEnd = Date.now() + PASS_DURATION_MS; localStorage.setItem('passSeasonEnd', passSeasonEnd.toString()); } else { passSeasonEnd = parseInt(passSeasonEnd); }
-            const timerElement = document.getElementById('pass-timer-text'); if (!timerElement) return;
-            function updateTimer() {
-                const now = Date.now(); const diff = passSeasonEnd - now;
-                if (diff <= 0) { timerElement.textContent = "ОЧІКУЙТЕ ОНОВЛЕННЯ О 12:00!"; timerElement.style.color = "var(--bs-red)"; return; }
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24)); const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)); const secs = Math.floor((diff % (1000 * 60)) / 1000);
-                timerElement.textContent = `${days}д ${hours}г ${mins}хв ${secs}с`;
-            }
-            updateTimer(); setInterval(updateTimer, 1000);
-        }
-        initPassTimer();
+        initSnow();
 
         window.addEventListener('load', () => {
-            const musicEnabled = localStorage.getItem('musicEnabled') !== 'false'; document.getElementById('music-toggle').checked = musicEnabled;
-            let progress = 0; const loadingBar = document.getElementById('loading-progress'); const loadingText = document.getElementById('loading-text');
+            document.getElementById('music-toggle').checked = localStorage.getItem('musicEnabled') !== 'false';
+            let progress = 0; const bar = document.getElementById('loading-progress'); const txt = document.getElementById('loading-text');
             const interval = setInterval(() => {
-                let maintenanceMode = (window.isMaintenance === true);
-                if (maintenanceMode && progress >= 50) { progress = 50; clearInterval(interval); loadingBar.style.width = '50%'; loadingText.textContent = 'ТЕХНІЧНА ПЕРЕРВА...'; loadingText.style.color = 'var(--bs-red)'; document.getElementById('maintenance-banner').style.display = 'block'; document.querySelector('.hourglass-spinner').style.animation = 'none'; return; }
+                if (window.isMaintenance === true && progress >= 50) { progress = 50; clearInterval(interval); bar.style.width = '50%'; txt.textContent = 'ТЕХНІЧНА ПЕРЕРВА...'; txt.style.color = 'var(--bs-red)'; document.getElementById('maintenance-banner').style.display = 'block'; document.querySelector('.hourglass-spinner').style.animation = 'none'; return; }
                 progress += Math.floor(Math.random() * 12) + 5;
-                if (progress >= 100) { progress = 100; clearInterval(interval); loadingBar.style.width = '100%'; loadingText.textContent = 'Завантаження... 100%'; setTimeout(() => { const loadingScreen = document.getElementById('loading-screen'); loadingScreen.classList.add('fade-out'); playMenuMusic(); setTimeout(() => { loadingScreen.style.display = 'none'; }, 600); }, 300); } else { loadingBar.style.width = progress + '%'; loadingText.textContent = `Завантаження... ${progress}%`; }
+                if (progress >= 100) { progress = 100; clearInterval(interval); bar.style.width = '100%'; txt.textContent = 'Завантаження... 100%'; setTimeout(() => { const ls = document.getElementById('loading-screen'); ls.classList.add('fade-out'); playMenuMusic(); setTimeout(() => ls.style.display = 'none', 600); }, 300); }
+                else { bar.style.width = progress + '%'; txt.textContent = `Завантаження... ${progress}%`; }
             }, 80);
         });
     </script>
